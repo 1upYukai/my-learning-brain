@@ -1,351 +1,496 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Brain | Learning Hub</title>
-  <style>
-    :root {
-      --bg: #0b0d10;
-      --surface: #13171d;
-      --surface-2: #1a2029;
-      --border: #262f3d;
-      --text: #eef2f6;
-      --muted: #93a0b2;
-      --accent: #5eead4;
-      --planned: #94a3b8;
-      --progress: #f59e0b;
-      --done: #34d399;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(11, 13, 16, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      overflow-x: auto;
-    }
-    .brand {
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    nav {
-      display: flex;
-      gap: 6px;
-    }
-    nav button {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    nav button.active {
-      color: var(--text);
-      background: var(--surface);
-      border-color: var(--border);
-    }
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-    .hero {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    h1 { margin: 0; font-size: 26px; }
-    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-    .backup-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    input[type="search"], textarea, select {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 15px;
-      font-family: inherit;
-    }
-    input[type="search"] { flex: 1 1 240px; }
-    .filters { display: flex; gap: 8px; overflow-x: auto; }
-    .pill {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--accent);
-      color: #06211d;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: left;
-      color: inherit;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 150px;
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-    }
-    .badge[data-status="Planned"] { color: var(--planned); }
-    .badge[data-status="In progress"] { color: var(--progress); }
-    .badge[data-status="Done"] { color: var(--done); }
-    .card h2 { margin: 0; font-size: 18px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 30;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .modal h3 { margin: 0; font-size: 22px; }
-    .modal ul { margin: 0; padding-left: 18px; color: var(--muted); }
-    .modal label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    textarea { min-height: 120px; resize: vertical; }
-    .empty {
-      color: var(--muted);
-      padding: 28px;
-      text-align: center;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-    }
-  </style>
+<meta charset="utf-8">
+<title>my learning brain</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#0b0b0d; --panel:#141417; --panel2:#1b1b20; --line:#2a2a31;
+  --text:#ececf0; --muted:#8d8d98; --accent:#7cf0c4; --accent2:#a78bfa;
+  --planned:#8d8d98; --progress:#f5c26b; --done:#7cf0c4;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.5}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1000px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;margin-right:auto;letter-spacing:.02em;padding:10px 0}
+.brand span{color:var(--accent)}
+.nav a.link{padding:12px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;color:var(--muted);font-size:15px}
+.nav a.link.active{color:var(--text);background:var(--panel2)}
+
+/* hero */
+.hero{padding:48px 0 24px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;letter-spacing:-.02em;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);margin:0;max-width:620px}
+h2.section{font-size:13px;text-transform:lowercase;letter-spacing:.14em;color:var(--muted);margin:32px 0 14px;font-weight:500}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat small{color:var(--muted)}
+
+/* toolbar */
+.toolbar{display:flex;flex-direction:column;gap:14px;margin:8px 0 22px}
+.search{width:100%;min-height:50px;padding:0 16px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);outline:none;font-size:16px}
+.search:focus{border-color:var(--accent)}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);cursor:pointer}
+.pill.active{background:var(--accent);color:#06130d;border-color:var(--accent);font-weight:700}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:150px;width:100%}
+.card:active{transform:scale(.99);background:var(--panel2)}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);width:fit-content}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--planned);display:inline-block}
+.badge.Planned i{background:var(--planned)}
+.badge.In-progress i{background:var(--progress)}
+.badge.Done i{background:var(--done)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+
+/* tracker */
+.row{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;cursor:pointer;min-height:56px;width:100%;text-align:left}
+.row .t{flex:1}
+.bar{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:var(--accent)}
+
+/* buttons */
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.btn.primary{background:var(--accent);color:#06130d;border-color:var(--accent);font-weight:700}
+.btn:active{opacity:.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hint{color:var(--muted);font-size:13px;margin-top:10px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:22px 20px calc(28px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet-head{display:flex;gap:12px;align-items:flex-start}
+.sheet-head h2{margin:0;flex:1;font-size:22px}
+.x{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:20px}
+.sheet h4{font-size:12px;letter-spacing:.14em;text-transform:lowercase;color:var(--muted);margin:22px 0 10px;font-weight:500}
+.sheet p{color:var(--muted);margin:12px 0 0}
+.sheet ul{margin:0;padding-left:20px}
+.sheet li{margin-bottom:6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:46px;flex:1;min-width:100px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.seg button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+textarea.notes{width:100%;min-height:160px;padding:14px;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;resize:vertical;outline:none;font-size:16px}
+textarea.notes:focus{border-color:var(--accent)}
+.saved{color:var(--muted);font-size:12px;height:16px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:60;font-size:14px}
+.toast[hidden]{display:none}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 0}
+</style>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#top">brain</a>
-      <nav aria-label="Primary">
-        <button class="active" data-nav="all">home</button>
-        <button data-nav="all">library</button>
-        <button data-nav="In progress">learn</button>
-        <button data-nav="notes">notes</button>
-        <button data-nav="Done">tracker</button>
-      </nav>
-    </div>
-  </header>
 
-  <main id="top">
-    <section class="hero">
-      <div>
-        <h1>Learning Brain</h1>
-        <p class="subtitle" id="summary">Loading…</p>
-      </div>
-      <div class="backup-actions">
-        <button class="btn" id="exportBtn" type="button">Export JSON</button>
-        <label class="btn" style="cursor:pointer;">
-          Import JSON
-          <input id="importInput" type="file" accept="application/json" hidden />
-        </label>
-      </div>
-    </section>
-
-    <section class="controls">
-      <input id="searchInput" type="search" placeholder="Search topics or notes…" />
-      <div class="filters" id="filterBar">
-        <button class="pill active" data-filter="All">All</button>
-        <button class="pill" data-filter="Planned">Planned</button>
-        <button class="pill" data-filter="In progress">In progress</button>
-        <button class="pill" data-filter="Done">Done</button>
-      </div>
-    </section>
-
-    <section class="grid" id="moduleGrid"></section>
-  </main>
-
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="modalTitle"></h3>
-        <button class="btn" id="closeModal" type="button">Close</button>
-      </div>
-      <p id="modalDesc" style="margin:0;color:var(--muted);"></p>
-      <div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">Key takeaways</div>
-        <ul id="modalTakeaways"></ul>
-      </div>
-      <label>
-        Status
-        <select id="modalStatus">
-          <option value="Planned">Planned</option>
-          <option value="In progress">In progress</option>
-          <option value="Done">Done</option>
-        </select>
-      </label>
-      <label>
-        Personal notes (saved in this browser)
-        <textarea id="modalNotes" placeholder="Write summaries, questions, or links…"></textarea>
-      </label>
-    </div>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home">my<span>.</span>brain</a>
+    <a class="link" href="#home" data-view="home">home</a>
+    <a class="link" href="#library" data-view="library">library</a>
+    <a class="link" href="#learn" data-view="learn">learn</a>
+    <a class="link" href="#notes" data-view="notes">notes</a>
+    <a class="link" href="#tracker" data-view="tracker">tracker</a>
   </div>
+</header>
 
-  <script>
-    const DEFAULT_MODULES = [
-      {
-        id: "topic-1",
-        title: "Your First Topic",
-        description: "One-line summary of what you want to learn.",
-        status: "In progress",
-        takeaways: [
-          "First key point or question.",
-          "Second key point or question."
-        ]
-      },
-      {
-        id: "topic-2",
-        title: "Your Second Topic",
-        description: "One-line summary of what you want to learn.",
-        status: "Planned",
-        takeaways: [
-          "First key point or question.",
-          "Second key point or question."
-        ]
-      }
-    ];
+<main class="wrap" id="app"></main>
+<footer>saved on this device &middot; use export to back up</footer>
 
-    const STORAGE_KEY = "learning_brain_state_v1";
-    let saved = {};
-    try {
-      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch {
-      saved = {};
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" id="sheet"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+/* ============================================================
+   EDIT YOUR MODULES HERE
+   status must be: "Planned" | "In progress" | "Done"
+   ============================================================ */
+const DEFAULT_MODULES = [
+  {
+    id: "ai-fundamentals",
+    title: "AI fundamentals",
+    description: "How modern language models work: tokens, training, context windows, and prompting basics.",
+    status: "In progress",
+    takeaways: [
+      "Models predict the next token from context",
+      "Clear, specific prompts beat clever ones",
+      "Always verify important outputs"
+    ]
+  },
+  {
+    id: "web-basics",
+    title: "HTML, CSS & JS basics",
+    description: "Build and publish small static sites using only a browser and GitHub Pages.",
+    status: "In progress",
+    takeaways: [
+      "HTML is structure, CSS is style, JS is behavior",
+      "A single file can be a full app",
+      "GitHub Pages hosts static sites for free"
+    ]
+  },
+  {
+    id: "personal-finance",
+    title: "Personal finance",
+    description: "Budgeting, emergency funds, index investing, and the power of compounding.",
+    status: "Planned",
+    takeaways: [
+      "Pay yourself first",
+      "Low-cost index funds are a solid default",
+      "Time in the market matters"
+    ]
+  },
+  {
+    id: "japanese",
+    title: "Japanese language",
+    description: "Hiragana, katakana, core grammar patterns, and the first 500 vocabulary words.",
+    status: "Planned",
+    takeaways: [
+      "Learn kana first",
+      "Spaced repetition for vocabulary",
+      "Consistency beats long sessions"
+    ]
+  },
+  {
+    id: "sleep-health",
+    title: "Sleep & recovery",
+    description: "What the research says about sleep timing, light exposure, and habits for better rest.",
+    status: "Done",
+    takeaways: [
+      "Consistent sleep and wake times",
+      "Morning light helps set your clock",
+      "Cool, dark room"
+    ]
+  },
+  {
+    id: "writing",
+    title: "Clear writing",
+    description: "Write shorter, clearer, and more useful notes, emails, and documents.",
+    status: "Planned",
+    takeaways: [
+      "Lead with the point",
+      "Cut filler words",
+      "Edit after a break"
+    ]
+  }
+];
+/* ============================================================ */
+
+const STATUSES = ["Planned", "In progress", "Done"];
+const STORE_KEY = "my-learning-brain.v1";
+
+let state = { status: {}, notes: {} };
+let ui = { filter: "All", query: "", openId: null };
+
+/* ---------- storage ---------- */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      state.status = p.status || {};
+      state.notes = p.notes || {};
     }
+  } catch (e) { /* ignore */ }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+  catch (e) { toast("Could not save (private mode?)"); }
+}
 
-    let activeFilter = "All";
-    let notesOnly = false;
-    let activeId = null;
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function getStatus(m) {
+  const s = state.status[m.id] || m.status;
+  return STATUSES.includes(s) ? s : "Planned";
+}
+function getNote(m) { return state.notes[m.id] || ""; }
+function cls(s) { return s.replace(/\s+/g, "-"); }
+function badge(s) { return '<span class="badge ' + cls(s) + '"><i></i>' + esc(s) + "</span>"; }
+function byId(id) { return DEFAULT_MODULES.find(m => m.id === id); }
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+}
 
-    const $ = (id) => document.getElementById(id);
-    const grid = $("moduleGrid");
-    const summary = $("summary");
-    const searchInput = $("searchInput");
-    const backdrop = $("modalBackdrop");
-    const modalTitle = $("modalTitle");
-    const modalDesc = $("modalDesc");
-    const modalTakeaways = $("modalTakeaways");
-    const modalStatus = $("modalStatus");
-    const modalNotes = $("modalNotes");
+/* ---------- pieces ---------- */
+function cardHTML(m) {
+  const s = getStatus(m);
+  const hasNote = getNote(m).trim() ? " · note" : "";
+  return '<button class="card" data-open="' + esc(m.id) + '">' +
+    badge(s) +
+    "<h3>" + esc(m.title) + "</h3>" +
+    "<p>" + esc(m.description) + "</p>" +
+    '<div class="meta"><span>' + (m.takeaways || []).length + " takeaways" + hasNote + "</span><span>open &rarr;</span></div>" +
+    "</button>";
+}
+function gridHTML(list, emptyMsg) {
+  if (!list.length) return '<div class="empty">' + esc(emptyMsg || "nothing here yet") + "</div>";
+  return '<div class="grid">' + list.map(cardHTML).join("") + "</div>";
+}
+function counts() {
+  const c = { total: DEFAULT_MODULES.length, Planned: 0, "In progress": 0, Done: 0 };
+  DEFAULT_MODULES.forEach(m => { c[getStatus(m)]++; });
+  return c;
+}
+function filtered() {
+  const q = ui.query.trim().toLowerCase();
+  return DEFAULT_MODULES.filter(m => {
+    if (ui.filter !== "All" && getStatus(m) !== ui.filter) return false;
+    if (!q) return true;
+    const hay = (m.title + " " + m.description + " " + (m.takeaways || []).join(" ") + " " + getNote(m)).toLowerCase();
+    return hay.includes(q);
+  });
+}
 
-    const persist = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    const getState = (m) => ({
-      status: (saved[m.id] && saved[m.id].status) || m.status,
-      notes: (saved[m.id] && saved[m.id].notes) || ""
-    });
+/* ---------- views ---------- */
+function viewHome() {
+  const c = counts();
+  const active = DEFAULT_MODULES.filter(m => getStatus(m) === "In progress");
+  return '<section class="hero"><h1>my <em>learning</em> brain</h1>' +
+    "<p>A personal hub for everything I'm learning. Tap a module to read takeaways, update status, and keep notes.</p></section>" +
+    '<div class="stats">' +
+    '<div class="stat"><b>' + c.total + "</b><small>modules</small></div>" +
+    '<div class="stat"><b>' + c.Planned + "</b><small>planned</small></div>" +
+    '<div class="stat"><b>' + c["In progress"] + "</b><small>in progress</small></div>" +
+    '<div class="stat"><b>' + c.Done + "</b><small>done</small></div></div>" +
+    '<h2 class="section">continue learning</h2>' +
+    gridHTML(active, "nothing in progress — start one from the library") +
+    '<div class="actions"><a class="btn primary" style="display:inline-flex;align-items:center" href="#library">browse library</a></div>';
+}
 
-    function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const all = DEFAULT_MODULES.map((m) => ({ ...m, ...getState(m) }));
-      const done = all.filter((m) => m.status === "Done").length;
-      const prog = all.filter((m) => m.status === "In progress").length;
-      summary.textContent = `${all.length} modules · ${prog} in progress · ${done} done`;
+function viewLibrary() {
+  const pills = ["All"].concat(STATUSES).map(f =>
+    '<button class="pill' + (ui.filter === f ? " active" : "") + '" data-filter="' + esc(f) + '">' + esc(f) + "</button>").join("");
+  return '<section class="hero"><h1>library</h1><p>Every module in one place. Search or filter by status.</p></section>' +
+    '<div class="toolbar">' +
+    '<input class="search" id="search" type="search" placeholder="search modules, takeaways, notes…" value="' + esc(ui.query) + '" autocomplete="off" autocapitalize="off">' +
+    '<div class="pills">' + pills + "</div></div>" +
+    '<div id="libGrid">' + gridHTML(filtered(), "no modules match") + "</div>";
+}
 
-      const list = all.filter((m) =>
-        (!notesOnly || m.notes.trim()) &&
-        (activeFilter === "All" || m.status === activeFilter) &&
-        (!q ||
-          m.title.toLowerCase().includes(q) ||
-          m.description.toLowerCase().includes(q) ||
-          m.notes.toLowerCase().includes(q))
-      );
+function viewLearn() {
+  const active = DEFAULT_MODULES.filter(m => getStatus(m) === "In progress");
+  const next = DEFAULT_MODULES.filter(m => getStatus(m) === "Planned");
+  return '<section class="hero"><h1>learn</h1><p>What you\'re working on now, and what\'s up next.</p></section>' +
+    '<h2 class="section">in progress</h2>' + gridHTML(active, "nothing in progress yet") +
+    '<h2 class="section">up next</h2>' + gridHTML(next, "nothing planned");
+}
 
-      grid.innerHTML = "";
+function viewNotes() {
+  const withNotes = DEFAULT_MODULES.filter(m => getNote(m).trim());
+  let body;
+  if (!withNotes.length) {
+    body = '<div class="empty">no notes yet — open a module and write one</div>';
+  } else {
+    body = withNotes.map(m =>
+      '<button class="row" data-open="' + esc(m.id) + '"><div class="t"><b>' + esc(m.title) +
+      '</b><div style="color:var(--muted);font-size:14px;white-space:pre-wrap;margin-top:4px">' +
+      esc(getNote(m).slice(0, 220)) + (getNote(m).length > 220 ? "…" : "") + "</div></div>" + badge(getStatus(m)) + "</button>").join("");
+  }
+  return '<section class="hero"><h1>notes</h1><p>Everything you\'ve written, across all modules.</p></section>' + body;
+}
+
+function viewTracker() {
+  const c = counts();
+  const pct = c.total ? Math.round((c.Done / c.total) * 100) : 0;
+  const rows = DEFAULT_MODULES.map(m =>
+    '<button class="row" data-open="' + esc(m.id) + '"><div class="t">' + esc(m.title) + "</div>" + badge(getStatus(m)) + "</button>").join("");
+  return '<section class="hero"><h1>tracker</h1><p>' + c.Done + " of " + c.total + " modules done (" + pct + "%).</p></section>" +
+    '<div class="bar"><div style="width:' + pct + '%"></div></div>' +
+    '<h2 class="section">all modules</h2>' + rows +
+    '<h2 class="section">backup</h2>' +
+    '<div class="actions" style="margin-top:0">' +
+    '<button class="btn primary" id="btnExport">export json</button>' +
+    '<button class="btn" id="btnImport">import json</button>' +
+    '<button class="btn" id="btnReset">reset my data</button></div>' +
+    '<p class="hint">Export saves your statuses and notes. Import restores them on any device.</p>';
+}
+
+const VIEWS = { home: viewHome, library: viewLibrary, learn: viewLearn, notes: viewNotes, tracker: viewTracker };
+
+function currentView() {
+  const h = (location.hash || "#home").slice(1);
+  return VIEWS[h] ? h : "home";
+}
+function render() {
+  const v = currentView();
+  $("#app").innerHTML = VIEWS[v]();
+  document.querySelectorAll("[data-view]").forEach(a => a.classList.toggle("active", a.dataset.view === v));
+}
+
+/* ---------- modal ---------- */
+function openModal(id) {
+  const m = byId(id);
+  if (!m) return;
+  ui.openId = id;
+  const s = getStatus(m);
+  const tk = (m.takeaways || []).map(t => "<li>" + esc(t) + "</li>").join("");
+  $("#sheet").innerHTML =
+    '<div class="sheet-head"><h2>' + esc(m.title) + '</h2><button class="x" data-close aria-label="Close">&times;</button></div>' +
+    "<p>" + esc(m.description) + "</p>" +
+    "<h4>key takeaways</h4>" + (tk ? "<ul>" + tk + "</ul>" : '<p>none yet</p>') +
+    "<h4>status</h4>" +
+    '<div class="seg">' + STATUSES.map(x =>
+      '<button data-set="' + esc(x) + '" class="' + (x === s ? "on" : "") + '">' + esc(x) + "</button>").join("") + "</div>" +
+    "<h4>my notes</h4>" +
+    '<textarea class="notes" id="noteBox" placeholder="write what you learned…">' + esc(getNote(m)) + "</textarea>" +
+    '<div class="saved" id="savedMsg"></div>';
+  $("#modal").hidden = false;
+  document.body.classList.add("lock");
+}
+function closeModal() {
+  $("#modal").hidden = true;
+  document.body.classList.remove("lock");
+  ui.openId = null;
+  render();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const t = e.target;
+  const open = t.closest("[data-open]");
+  if (open) { openModal(open.dataset.open); return; }
+
+  if (t.closest("[data-close]")) { closeModal(); return; }
+  if (t.id === "modal") { closeModal(); return; }
+
+  const setBtn = t.closest("[data-set]");
+  if (setBtn && ui.openId) {
+    state.status[ui.openId] = setBtn.dataset.set;
+    saveState();
+    document.querySelectorAll("#sheet [data-set]").forEach(b => b.classList.toggle("on", b === setBtn));
+    return;
+  }
+
+  const f = t.closest("[data-filter]");
+  if (f) {
+    ui.filter = f.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === f));
+    $("#libGrid").innerHTML = gridHTML(filtered(), "no modules match");
+    return;
+  }
+
+  if (t.id === "btnExport") exportData();
+  if (t.id === "btnImport") $("#importFile").click();
+  if (t.id === "btnReset") {
+    if (confirm("Reset all statuses and notes on this device?")) {
+      state = { status: {}, notes: {} };
+      saveState(); render(); toast("Data reset");
+    }
+  }
+});
+
+document.addEventListener("input", e => {
+  if (e.target.id === "search") {
+    ui.query = e.target.value;
+    $("#libGrid").innerHTML = gridHTML(filtered(), "no modules match");
+  }
+  if (e.target.id === "noteBox" && ui.openId) {
+    state.notes[ui.openId] = e.target.value;
+    saveState();
+    const s = $("#savedMsg");
+    if (s) s.textContent = "saved";
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("#modal").hidden) closeModal();
+});
+window.addEventListener("hashchange", render);
+
+/* ---------- export / import ---------- */
+function exportData() {
+  const payload = {
+    app: "my-learning-brain",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    status: state.status,
+    notes: state.notes
+  };
+  const json = JSON.stringify(payload, null, 2);
+  try {
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "my-learning-brain-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast("Exported");
+  } catch (err) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(json).then(() => toast("Copied JSON to clipboard"));
+    } else {
+      prompt("Copy your backup JSON:", json);
+    }
+  }
+}
+
+$("#importFile").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const p = JSON.parse(reader.result);
+      if (!p || typeof p !== "object") throw new Error("bad file");
+      const st = p.status && typeof p.status === "object" ? p.status : {};
+      const nt = p.notes && typeof p.notes === "object" ? p.notes : {};
+      Object.keys(st).forEach(k => { if (!STATUSES.includes(st[k])) delete st[k]; });
+      state.status = st;
+      state.notes = nt;
+      saveState(); render(); toast("Imported");
+    } catch (err) {
+      toast("Import failed: invalid file");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+/* ---------- init ---------- */
+loadState();
+render();
+</script>
+</body>
+</html>
