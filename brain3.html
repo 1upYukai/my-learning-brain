@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a10">
+<title>my learning brain</title>
+<style>
+:root{color-scheme:dark;--bg:#080a10;--panel:#10141e;--panel2:#151b28;--line:#273044;--text:#eef3ff;--muted:#8995aa;--teal:#55e6c1;--gold:#f3c66d;--pink:#ff82b4;--blue:#9a91ff;--ok:#55e6c1;--warn:#f3c66d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#111a29 0,#080a10 58%);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}
+a{color:#a9d7ff;text-decoration:none}a:hover{text-decoration:underline}
+.top{height:62px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #ffffff12;background:#080a10df;backdrop-filter:blur(18px)}
+.brand{font-weight:800;letter-spacing:-.04em;margin-right:auto;font-size:18px}.brand span{color:var(--teal)}
+.top a,.top button{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;color:var(--muted);background:none;border:0;border-radius:10px;font-size:13px}
+.top a:hover,.top button:hover{background:#ffffff0b;color:white}
+.shell{max-width:1500px;margin:auto;padding:22px 20px 80px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:8px 0 20px}
+.eyebrow{color:var(--teal);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.08;letter-spacing:-.055em;margin:8px 0}
+.sub{color:var(--muted);max-width:700px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:16px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#121824ee,#0d111aee);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 55px #0003}
+.sidebar{padding:16px;display:flex;flex-direction:column;gap:17px}
+.section-label{font-size:10px;color:#8290a8;letter-spacing:.18em;text-transform:uppercase;font-weight:800;margin-bottom:9px}
+.search{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;background:#090e17;color:white;padding:0 13px;outline:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff04}
+.stat strong{display:block;font-size:22px;line-height:1.2}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:7px;background:#222b3a;border-radius:20px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#8e9dff);width:0;transition:width .3s}
+.region{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid transparent;border-radius:11px;padding:10px 9px;min-height:50px}
+.region:hover,.region.active{background:#ffffff08;border-color:var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor}
+.region .rname{flex:1;font-size:13px}.region small{color:var(--muted);font-size:11px}
+.log{font-size:12px;color:var(--muted);max-height:130px;overflow:auto}.log div{padding:5px 0;border-bottom:1px solid #ffffff0a}
+.stage{position:relative;min-height:590px;overflow:hidden}
+.stage-head{position:absolute;top:15px;left:17px;right:17px;z-index:3;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.stage-head>*{pointer-events:auto}
+.pill{background:#0b111bd9;border:1px solid #ffffff18;border-radius:99px;padding:7px 11px;color:#aab5c9;font-size:11px;backdrop-filter:blur(10px)}
+.stage-actions{display:flex;gap:8px}
+.smallbtn{min-height:44px;padding:0 13px;border:1px solid #ffffff1c;border-radius:11px;background:#111824e8;font-size:12px}
+#brain{width:100%;height:590px;display:block;touch-action:none}
+.stage-foot{position:absolute;bottom:14px;left:16px;right:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;pointer-events:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:#94a0b5;font-size:10px}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:7px;height:7px;border-radius:50%}
+.hint{color:#8995aa;font-size:11px}
+.mindmap{margin:18px 0 24px;padding:16px;overflow:hidden}.mind-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.mind-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.graph-wrap{position:relative;border:1px solid #26344a;border-radius:14px;background:radial-gradient(ellipse at center,#111d30,#080d16 72%);overflow:hidden}#knowledgeGraph{display:block;width:100%;height:480px;touch-action:pan-y}.graph-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.graph-tools input{flex:1;min-width:180px;height:42px;background:#090e17;border:1px solid var(--line);border-radius:10px;color:white;padding:0 12px}.graph-tools button{min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#142139;color:#dce8ff;font-size:12px}.graph-help{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.graph-help span{display:flex;align-items:center;gap:6px}.graph-help i{width:8px;height:8px;border-radius:50%}.graph-count{font-size:11px;color:var(--teal);border:1px solid #55e6c144;padding:6px 10px;border-radius:99px}.path-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px}
+h2{font-size:19px;letter-spacing:-.03em;margin:0}
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.module{min-height:100px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#141b28,#0e131d);display:flex;gap:11px;align-items:flex-start}
+.module:disabled{opacity:.42;cursor:not-allowed}.module:hover:not(:disabled){border-color:#71809b}
+.num{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:12px;flex:none}
+.mtitle{font-size:13px;font-weight:700;display:block}.meta{font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.status{font-size:10px;color:var(--muted);margin-top:8px;display:block}
+.backup{margin-top:28px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 15px;border:1px solid var(--line);border-radius:11px;background:#192131;font-size:12px}
+.btn.primary{background:var(--teal);color:#06120f;border-color:var(--teal);font-weight:800}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:50;background:#03050bdc;display:flex;justify-content:center;align-items:flex-end;padding:12px;backdrop-filter:blur(9px)}
+.modal[hidden]{display:none}
+.sheet{width:min(760px,100%);max-height:94dvh;overflow:auto;-webkit-overflow-scrolling:touch;background:#101621;border:1px solid #344056;border-radius:22px;padding:20px 20px calc(26px + env(safe-area-inset-bottom));box-shadow:0 25px 100px #000a}
+.modalhead{display:flex;align-items:flex-start;gap:12px}.modalhead h2{font-size:23px;flex:1}
+.close{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#1b2433;font-size:23px}
+.kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.description{color:#aab5c8;margin:8px 0 15px}
+.block{border:1px solid var(--line);background:#0c111a;border-radius:13px;padding:14px;margin:10px 0}
+.block h3{font-size:14px;margin:0 0 7px}.block p{color:#c4ccda;margin:0 0 12px;font-size:13px}
+.block .btn{min-height:44px}
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 8px}
+.topicbar h3{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:#a1aec3;margin:0}
+.question{padding:14px 0;border-bottom:1px solid #ffffff12}.question strong{display:block;font-size:14px;margin-bottom:9px}
+.option{width:100%;text-align:left;min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#182131;margin:4px 0;font-size:13px}
+.option.selected{border-color:var(--blue);background:#25233d}.option.correct{border-color:var(--teal);background:#102b27}.option.wrong{border-color:#ff7f8d;background:#301a22}
+.result{padding:14px;border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#ffffff06}
+textarea{width:100%;min-height:110px;background:#090e17;border:1px solid var(--line);border-radius:12px;padding:12px;color:white;resize:vertical}
+.sources{display:flex;flex-direction:column;gap:9px}.sources a{font-size:12px;min-height:38px;display:flex;align-items:center;border-bottom:1px solid #ffffff12}
+.toast{position:fixed;z-index:70;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#202b3d;border:1px solid #465675;border-radius:12px;padding:12px 17px;font-size:13px;box-shadow:0 10px 40px #0009}
+.toast[hidden]{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.side-search{grid-column:1/-1}.side-regions{grid-column:1/-1}.stage{min-height:440px}#brain{height:440px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shell{padding:15px 12px 60px}.top{padding:0 10px;gap:2px}.top a,.top button{padding:0 8px;font-size:11px}.hero{display:block}.sidebar{display:flex}.stage{min-height:370px}#brain{height:370px}.modules{grid-template-columns:1fr}.module{min-height:78px}.stage-foot{align-items:flex-end}.legend{max-width:70%;gap:8px}.sheet{padding:17px 14px calc(24px + env(safe-area-inset-bottom))}}
+
+/* --- Holographic command-center presentation --- */
+:root{--bg:#030711;--panel:#081321;--panel2:#0d1a2b;--line:#20324d;--teal:#20e8e2;--gold:#ffd36e;--pink:#ff62c4;--blue:#8b7cff;--muted:#9aabc5}
+body{background:radial-gradient(ellipse at 54% 42%,#101a3a 0%,#060b18 43%,#02050c 100%);}
+.top{height:76px;padding:0 26px;border-bottom:1px solid #26365a;background:#030711e8;box-shadow:0 8px 35px #0007}
+.brand{font-size:22px;letter-spacing:-.045em;color:#f3f7ff}.brand span.brandmark{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:8px;border:1px solid #1bdfe5;border-radius:50%;color:#25f4ed;text-shadow:0 0 18px #20e8e2;box-shadow:0 0 22px #20e8e244}
+.top a,.top button{font-size:13px;color:#b5c4df;padding:0 14px}
+.shell{max-width:1780px;padding:22px 18px 70px}
+.hero{margin:0 0 12px;align-items:center}.hero h1{font-size:clamp(22px,3vw,32px);margin:0 0 4px}.hero .eyebrow{font-size:9px}.hero .sub{font-size:12px;max-width:none}
+.layout{grid-template-columns:minmax(235px,290px) minmax(0,1fr);gap:15px;min-height:650px}
+.panel{background:linear-gradient(150deg,#0d1b2beF,#070e1bed);border:1px solid #1d3656;border-radius:20px;box-shadow:0 18px 60px #0007, inset 0 1px #ffffff08}
+.sidebar{padding:17px;gap:17px}
+.section-label{font-size:10px;color:#a3b4d1;letter-spacing:.13em}
+.search{height:48px;border-radius:24px;background:#07101e;border-color:#2a4166;padding:0 18px}
+.stat{background:#0b1929;border-color:#203a5d}.stat strong{font-size:25px;color:#effaff}.stats{grid-template-columns:1fr 1fr}
+.progress{height:9px;background:#1c2c45}.progress i{background:linear-gradient(90deg,#1ce8e1,#8c7cff,#ff62c4);box-shadow:0 0 14px #20e8e277}
+.region{min-height:56px;border-radius:13px;padding:10px 12px}.region .rname{font-size:14px}.region small{font-size:11px}.dot{width:12px;height:12px}
+.stage{min-height:650px;background:radial-gradient(ellipse at 50% 46%,#14234b 0%,#081426 44%,#050b15 78%);border-color:#253a62;box-shadow:inset 0 0 70px #435cff12,0 20px 70px #0008}
+#brain{height:650px;filter:drop-shadow(0 0 16px #6c75ff44)}
+.stage-head{top:17px;left:18px;right:18px}.pill{background:#091526dd;border-color:#354b75;color:#d4e1fa;padding:8px 13px}
+.smallbtn{background:#0b1728;border-color:#344b70;border-radius:22px;min-height:42px}
+.stage-foot{bottom:18px}.legend{font-size:11px;color:#b0c0dc}.hint{font-size:11px}
+.path-head{margin-top:26px}.modules{grid-template-columns:repeat(3,minmax(0,1fr))}.module{background:linear-gradient(145deg,#101e32,#091321);border-color:#203653}.module:hover:not(:disabled){border-color:#27dfe2;box-shadow:0 0 20px #20e8e21c}
+.btn{background:#101e32;border-color:#2b4264}.btn.primary{background:linear-gradient(100deg,#24e6df,#9a8aff);border:0;color:#07101d}
+/* Lesson details become the right-side inspector on larger screens. */
+.modal{inset:76px 0 0 auto;width:min(460px,42vw);justify-content:stretch;align-items:stretch;padding:0;background:#050a14d9;border-left:1px solid #3a4c77;backdrop-filter:blur(22px);box-shadow:-25px 0 80px #0009}
+.sheet{width:100%;max-height:none;height:100%;border:0;border-radius:0;background:linear-gradient(160deg,#0b1728f7,#060d18f7);padding:24px 22px calc(28px + env(safe-area-inset-bottom));box-shadow:none}
+.modalhead h2{font-size:25px}.close{background:#111f34;border-color:#344a6c}
+.block{background:#091526;border-color:#263d60}.option{background:#102039;border-color:#2b4264}
+@media(max-width:900px){.layout{grid-template-columns:1fr;min-height:0}.sidebar{display:grid;grid-template-columns:1fr 1fr}.side-search,.side-regions{grid-column:1/-1}.stage{min-height:480px}#brain{height:480px}.modal{width:min(460px,90vw)}}
+@media(max-width:600px){.top{height:64px;padding:0 10px}.brand{font-size:16px}.brandmark{width:30px!important;height:30px!important}.top a,.top button{font-size:10px;padding:0 6px}.shell{padding:14px 10px 55px}.hero{margin-bottom:10px}.hero h1{font-size:23px}.sidebar{display:flex}.stage{min-height:390px}#brain{height:390px}.modules{grid-template-columns:1fr}.modal{inset:auto 0 0;width:100%;height:min(88dvh,780px);padding:0;border-left:0;border-top:1px solid #3a4c77;border-radius:22px 22px 0 0}.sheet{border-radius:22px 22px 0 0;padding:18px 15px calc(25px + env(safe-area-inset-bottom))}.modalhead h2{font-size:22px}}
+
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="#top"><span class="brandmark">◉</span> my learning brain</a>
+ <a href="#brain-section">explore</a><a href="#path">learning path</a><a href="#backup">progress</a>
+ <button id="overviewTop">overview</button>
+</header>
+<main class="shell" id="top">
+ <div class="hero"><div><div class="eyebrow">YOUR PERSONAL LEARNING SYSTEM</div><h1>Build your <span style="color:var(--teal)">learning brain.</span></h1><p class="sub">Civilian → Army → Ranger → CIA. Explore a living network of connected knowledge. Open any concept, follow its relationships, build your own notes, and master each learning path.</p></div></div>
+ <div class="layout" id="brain-section">
+  <aside class="panel sidebar">
+   <div class="side-search"><div class="section-label">Find a lesson</div><input class="search" id="search" placeholder="Search lessons and concepts…" autocomplete="off"><div class="hint" style="margin:8px 2px 0">Search across module titles, topic names, and lesson text.</div></div>
+   <div><div class="section-label">Learning status</div><div class="stats"><div class="stat"><strong id="passedCount">0</strong><span>modules passed</span></div><div class="stat"><strong id="percent">0%</strong><span>path complete</span></div></div><div class="progress"><i id="overallBar"></i></div></div>
+   <div class="side-regions"><div class="section-label">Brain regions</div><div id="regions"></div></div>
+   <div><div class="section-label">Learning log</div><div class="log" id="log">Your milestones will appear here.</div></div>
+  </aside>
+  <section class="panel stage">
+   <div class="stage-head"><span class="pill" id="stageLabel">FULL PATH / INTERACTIVE MODEL</span><div class="stage-actions"><button class="smallbtn" id="rotate">pause rotation</button><button class="smallbtn" id="resetView">reset view</button></div></div>
+   <canvas id="brain" aria-label="Interactive 3D brain model. Drag to rotate and tap a numbered lesson node."></canvas>
+   <div class="stage-foot"><div class="legend"><span><i style="background:var(--teal)"></i>civilian</span><span><i style="background:var(--gold)"></i>army</span><span><i style="background:var(--pink)"></i>ranger</span><span><i style="background:var(--blue)"></i>cia</span></div><span class="hint">drag to rotate · tap a node</span></div>
+  </section>
+ </div>
+ <section class="panel mindmap" id="mindmap">
+  <div class="mind-head"><div><div class="eyebrow">Obsidian-inspired knowledge graph</div><h2>Explore your mind</h2><p>Every dot is a module or individual concept. Lines show relationships. Select any node to open its learning note.</p></div><span class="graph-count" id="graphCount">0 connected notes</span></div>
+  <div class="graph-tools"><input id="graphSearch" placeholder="Find a concept in the graph…" autocomplete="off"><button id="zoomIn">＋ zoom</button><button id="zoomOut">－ zoom</button><button id="graphReset">reset view</button><button id="addNote">＋ new personal note</button></div><div class="graph-wrap"><canvas id="knowledgeGraph" aria-label="Interactive knowledge graph. Drag to pan, pinch or use zoom controls, tap a node to open its note."></canvas></div>
+  <div class="graph-help"><span><i style="background:#55e6c1"></i>Civilian</span><span><i style="background:#f3c66d"></i>Army</span><span><i style="background:#ff82b4"></i>Ranger</span><span><i style="background:#9a91ff"></i>CIA</span><span>Drag to explore · tap a node to study</span></div>
+ </section>
+ <div class="path-head" id="path"><div><div class="eyebrow">curriculum map</div><h2>My path</h2></div><span class="pill" id="pathCount">0 / 40 modules</span></div>
+ <div class="modules" id="modules"></div>
+ <section class="panel backup" id="backup"><div><div class="section-label">Your data stays on this device</div><strong>Backup & portability</strong><div class="hint">Export your progress before switching browsers or devices.</div></div><div class="btnrow"><button class="btn primary" id="export">export progress</button><button class="btn" id="import">import backup</button><button class="btn" id="reset">reset progress</button><input id="file" type="file" accept=".json,application/json" hidden></div></section>
+</main>
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script type="module">
+let THREE=null;
+try { THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"); }
+catch(error) { console.warn("3D library unavailable; starting interactive 2D fallback.",error); }
+const PASS=80, KEY="my-learning-brain.v3", OLD_KEYS=["my-learning-brain.v2","my-learning-brain.v3"];
+const SEC=[
+ {name:"Civilian",color:"#55e6c1",desc:"GED-level academic foundations and practical adult skills.",source:[["GED.com","https://ged.com/"],["USAHello GED classes","https://classroom.usahello.org/ged/"]]},
+ {name:"Army",color:"#f3c66d",desc:"Army institutions, standards, soldier foundations, and professional knowledge.",source:[["GoArmy","https://www.goarmy.com/"],["Army Publishing Directorate","https://armypubs.army.mil/"]]},
+ {name:"Ranger",color:"#ff82b4",desc:"Preparation through fitness, resilience, leadership, and doctrine literacy.",source:[["Army Publishing Directorate","https://armypubs.army.mil/"],["GoArmy","https://www.goarmy.com/"]]},
+ {name:"CIA",color:"#9a91ff",desc:"Intelligence history, analysis, writing, ethics, and career awareness.",source:[["CIA Careers","https://www.cia.gov/careers/"],["CIA","https://www.cia.gov/"]]}
+];
+// Module format: [stable id, section index, title, description, [[topic, teaching text],...], [[question,[options],correct index],...]]
+const M=[
+["ged-math",0,"GED Math","Number sense, fractions, percentages, algebra, geometry, and data.",[
+["Number sense","Place value describes a digit's position. Compare decimals by aligning decimal points. Convert a fraction to a decimal by dividing the numerator by the denominator; convert a decimal to a percent by multiplying by 100."],
+["Fractions and ratios","A fraction represents part of a whole. To add fractions, use a common denominator. Multiply numerators and denominators to multiply fractions. A ratio compares quantities; simplify it by dividing both terms by the same nonzero number."],
+["Percents","Percent means per hundred. To find x% of n, calculate n × x ÷ 100. Percent change is (new − original) ÷ original × 100. Label units and check whether an answer is reasonable."],
+["Algebra foundations","An equation states that two expressions are equal. Preserve equality by doing the same operation to both sides. Combine like terms and use inverse operations to isolate the variable."],
+["Geometry and measurement","Rectangle area is length × width; triangle area is base × height ÷ 2. Perimeter is distance around a shape. Volume of a rectangular prism is length × width × height. Track units."],
+["Graphs and statistics","The slope of a line is rise divided by run. The mean is the arithmetic average; median is the middle value after sorting; mode is the most frequent value. A graph's axes and scale matter."]
+],[["What is 3/4 of 80?",["20","60","64"],1],["What is 20% of 150?",["15","30","300"],1],["Solve 2x + 6 = 18.",["4","6","12"],1],["Area of a rectangle 8 by 5?",["26","40","13"],1],["Slope through (0,0) and (2,6)?",["2","3","6"],1]]],
+["ged-rla",0,"GED Reading & Writing","Reading comprehension, evidence, grammar, and clear writing.",[
+["Main idea and structure","The main idea is the central point a passage develops. Supporting details explain or prove it. Notice how paragraphs connect: cause and effect, comparison, sequence, problem and solution, or claim and evidence."],
+["Inference and evidence","An inference is a reasonable conclusion drawn from textual evidence and prior knowledge. Separate what the passage states directly from what you infer. Strong answers can point to specific words or details."],
+["Vocabulary in context","Use surrounding sentences, examples, contrast words, and word parts to infer meaning. Check whether the proposed meaning fits the tone and grammar of the sentence."],
+["Grammar and usage","A complete sentence has an independent clause. Subject and verb should agree. Its is possessive; it's means it is. Use punctuation to clarify relationships, not simply to create pauses."],
+["Paragraphs and essays","A paragraph usually develops one controlling idea. A strong essay has a clear thesis, organized reasons, relevant evidence, transitions, and a conclusion that follows from the argument."],
+["Revision and source use","Revise for meaning and structure before proofreading mechanics. Quote or paraphrase accurately, distinguish your ideas from a source's ideas, and cite borrowed material."]
+],[["A passage's main idea is…",["Its central point","Only the first sentence","The longest detail"],0],["An inference is…",["A conclusion drawn from evidence","A direct quote","Every detail copied"],0],["The dog wagged ___ tail.",["it's","its","its'"],1],["A thesis states…",["The main argument","A random fact","The conclusion only"],0],["Good revision begins by checking…",["Meaning and structure","Font color","Page count"],0]]],
+["ged-sci",0,"GED Science","Scientific reasoning, biology, chemistry, physics, and evidence.",[
+["Scientific method","Science builds explanations from observations, testable questions, evidence, and repeatable methods. A hypothesis is testable. Correlation alone does not prove causation. A fair test changes a factor while controlling others."],
+["Biology and cells","Cells are the basic units of life. DNA carries hereditary information. Photosynthesis stores energy in sugars using light, water, and carbon dioxide; cellular respiration releases usable energy from food."],
+["Ecology","An ecosystem includes organisms and their physical environment. Energy flows through food webs; matter cycles. Producers make organic food, consumers eat organisms, and decomposers break down remains."],
+["Chemistry","Atoms contain protons, neutrons, and electrons. Elements are defined by proton number. Compounds contain elements chemically combined. Physical changes alter form; chemical changes create different substances."],
+["Physics","Newton's first law describes inertia: motion changes when a net external force acts. Speed is distance divided by time. Energy can change forms and transfer between systems."],
+["Data and experiments","Identify independent, dependent, and controlled variables. Read units, axes, sample sizes, and uncertainty. A larger, representative sample often supports stronger conclusions than a small biased sample."]
+],[["Photosynthesis stores energy in…",["Glucose","Nitrogen gas","Salt"],0],["Which particle defines an element?",["Proton","Neutron","Electron"],0],["Newton's first law concerns…",["Inertia","Magnetism only","Combustion"],0],["Correlation by itself proves…",["Causation","Association only","Nothing measurable"],1],["The dependent variable is usually…",["Measured outcome","Factor deliberately changed","A constant"],0]]],
+["ged-social",0,"GED Social Studies & Civics","US government, history, geography, economics, and source analysis.",[
+["Constitutional framework","The US Constitution establishes the federal government and distributes powers. The legislative branch makes laws, executive branch carries them out, and judicial branch interprets law."],
+["Rights and civic participation","The first ten amendments are the Bill of Rights. Rights operate alongside legal responsibilities and limits. Civic participation includes informed voting where eligible, jury service, public discussion, and community involvement."],
+["US history and context","Historical claims should be situated in time and place. Compare primary sources created during an event with later secondary interpretations. Ask who created a source, why, for whom, and with what evidence."],
+["Geography and maps","Maps use scale, symbols, orientation, and projections. Latitude measures position north or south of the equator; longitude measures east or west. Every map projection distorts some property."],
+["Economics basics","Scarcity means resources are limited relative to wants. Opportunity cost is the next-best alternative given up. Supply and demand influence market prices; incentives affect choices."],
+["Evaluating claims","Distinguish fact, opinion, and interpretation. Compare multiple credible sources, inspect dates and methods, and look for missing context or persuasive framing."]
+],[["Which branch makes federal laws?",["Legislative","Executive","Judicial"],0],["The first ten amendments are…",["Bill of Rights","Articles of Confederation","Federalist Papers"],0],["Opportunity cost means…",["Next-best alternative given up","Total money earned","A tax rate"],0],["Latitude measures…",["North/south position","East/west position","Elevation"],0],["A primary source is usually…",["Created during the period studied","Always a textbook","Always unbiased"],0]]],
+["digital-literacy",0,"Digital Literacy & Research","Online safety, information quality, files, and responsible technology use.",[
+["Operating systems and files","An operating system manages device resources. Files have names, formats, and locations. Use clear folder structures and meaningful filenames; keep more than one backup of important work."],
+["Search and source quality","Use specific search terms and evaluate the author, organization, evidence, date, and purpose. A search ranking is not a quality rating. Trace claims to original sources whenever possible."],
+["Privacy and security","Use unique passwords and a reputable password manager. Enable multifactor authentication. Avoid sharing sensitive personal data unnecessarily, and verify unexpected requests through a separate trusted channel."],
+["Spreadsheets and data","A spreadsheet organizes values in rows and columns. Formulas calculate from cells; charts summarize patterns. Check units, ranges, missing values, and formulas before trusting a result."],
+["AI and critical thinking","AI systems can produce plausible errors. Verify important claims with authoritative sources. Do not submit confidential information to services unless their data practices are appropriate."],
+["Digital citizenship","Respect copyright, attribute sources, communicate constructively, and consider the audience and permanence of online posts. Report suspicious or harmful activity through appropriate channels."]
+],[["A search ranking tells you…",["The source is automatically reliable","Only its ranking in that system","That the claim is proven"],1],["Multifactor authentication adds…",["A second verification factor","A public password","An extra username only"],0],["A good backup practice is…",["Keep independent copies","Keep one copy only","Never test recovery"],0],["AI-generated factual claims should be…",["Verified","Assumed correct","Shared without review"],0],["A primary source is…",["Closest available original evidence","Any popular webpage","A summary written later"],0]]],
+["financial-basics",0,"Practical Financial Foundations","Budgeting, banking, credit, taxes, and long-term decision-making.",[
+["Budget and cash flow","Track income and expenses over a realistic period. Separate fixed, variable, and irregular costs. A budget is a plan for allocating money, not a judgment about spending."],
+["Banking and interest","Understand account fees, minimum balances, deposit insurance, and transaction timing. Simple interest is principal × rate × time; compound interest applies interest to prior interest as well."],
+["Credit fundamentals","Credit reports summarize borrowing and repayment history. Review reports for errors. Pay attention to payment history, balances, account age, and the terms of any credit product."],
+["Taxes and paychecks","Gross pay is before deductions; net pay is take-home pay. Tax withholding is an estimate toward tax owed. Keep records and use official tax guidance for current rules."],
+["Emergency savings and risk","An emergency reserve helps manage unexpected costs. Insurance transfers defined financial risks in exchange for premiums, subject to exclusions, limits, and deductibles."],
+["Decision quality","Compare total cost, fees, risks, and alternatives. Read contracts before signing. Be skeptical of guaranteed returns, pressure tactics, and offers that require immediate payment."]
+],[["Net pay is…",["Take-home pay after deductions","Pay before deductions","Employer revenue"],0],["Compound interest means…",["Interest can earn interest","Interest is never added","Only taxes compound"],0],["A credit report should be…",["Reviewed for errors","Shared publicly","Ignored"],0],["An insurance deductible is generally…",["Amount paid before coverage pays under terms","Monthly premium","Guaranteed refund"],0],["A guaranteed high return is…",["A reason to investigate carefully","Proof of safety","A government guarantee"],0]]],
+["army-basics",1,"Army Foundations & Values","Army organization, values, rank awareness, customs, and professional standards.",[
+["The Army profession","The US Army is a land force within the Department of Defense. Soldiers serve under civilian authority and lawful orders. Professional conduct includes discipline, competence, accountability, and respect for the Constitution."],
+["Army Values","The seven Army Values are Loyalty, Duty, Respect, Selfless Service, Honor, Integrity, and Personal Courage. They describe professional expectations and should guide decisions, including when no one is watching."],
+["Ranks and organization","Military rank establishes authority and responsibility. Enlisted, warrant officer, and commissioned officer paths have different roles. Units are organized in echelons; exact structures and names depend on mission and current doctrine."],
+["Customs and communication","Military time uses a 24-hour clock: 1800 is 6:00 PM. Use clear, respectful communication, listen carefully, confirm instructions, and ask for clarification rather than pretending to understand."],
+["Lawful orders and accountability","Follow lawful orders and established reporting channels. An unlawful order is not made lawful by rank. Know where to find current policy, regulations, and qualified leaders for guidance."],
+["Standards and readiness","Readiness includes physical, mental, administrative, and professional preparation. Personal accountability means maintaining records, equipment, health, and required training honestly."]
+],[["How many Army Values are there?",["5","7","10"],1],["1800 hours is…",["6 PM","8 AM","1 PM"],0],["The Army serves under…",["Civilian authority","Private company authority","No legal authority"],0],["A professional should do what when instructions are unclear?",["Ask for clarification","Guess silently","Hide confusion"],0],["An order must be…",["Lawful","Popular","Unwritten"],0]]],
+["army-history",1,"Army History & Organization","Understand the institution, its missions, and how to read military history.",[
+["Army role and mission","The Army organizes, trains, and equips forces for land operations as part of joint and combined teams. Its missions and capabilities are shaped by national policy and law."],
+["Historical thinking","Study military history by asking what leaders knew at the time, what constraints existed, and how geography, logistics, technology, and political aims shaped outcomes. Avoid judging past events without context."],
+["Joint operations","Joint operations involve more than one military service. Interagency and multinational cooperation may add civilian departments, partner nations, and international organizations."],
+["Organization and doctrine","Doctrine describes fundamental principles that guide action. It is authoritative guidance, not a substitute for judgment. Verify publication dates and changes in official Army publications."],
+["Leadership and stewardship","Leaders develop people, build trust, communicate purpose, and steward resources. Leadership is a responsibility at every level, not merely a position or title."],
+["Researching Army sources","Use official Army publications for current doctrine and policy. Confirm publication number, title, date, and status. Do not rely on outdated summaries when policy may have changed."]
+],[["Army doctrine is best described as…",["Guidance based on principles","A guarantee of one fixed action","A news article"],0],["Joint operations involve…",["More than one military service","Only one unit","Only civilian agencies"],0],["A useful historical analysis considers…",["Context and constraints","Only the final outcome","Rumors"],0],["For current doctrine, prefer…",["Official current publications","Undated forum posts","Unverified screenshots"],0],["Leadership is…",["A responsibility","Only a rank","Only public speaking"],0]]],
+["first-aid",1,"First Aid & Personal Safety","Recognize emergencies, seek help, and understand basic safety principles.",[
+["Scene safety and emergency response","Check that the scene is safe before approaching. Contact emergency services when needed. Follow dispatcher instructions and do not put yourself or others in avoidable danger."],
+["Recognizing urgent conditions","Treat unresponsiveness, abnormal breathing, severe bleeding, chest pain, stroke signs, and major trauma as emergencies. Early recognition and rapid professional help matter."],
+["Bleeding and wound care","For serious external bleeding, call emergency services and apply firm direct pressure. Use a commercially made tourniquet only when indicated and if trained; follow current certified training and dispatcher guidance."],
+["CPR and AED awareness","If an adult is unresponsive and not breathing normally, call emergency services, get an AED, and begin CPR if trained or follow dispatcher instructions. Use an AED as soon as available and follow its prompts."],
+["Heat, cold, and hydration","Heat illness can become life-threatening. Stop activity, move to a cooler place, and seek urgent medical help for confusion, collapse, or severe symptoms. Prevent cold injury with appropriate clothing and shelter."],
+["Training and limits","This module is an orientation, not a certification. Hands-on first aid, CPR, and emergency procedures must be learned from qualified instructors using current recognized courses."]
+],[["First priority at an emergency scene?",["Check scene safety","Immediately rush in","Start filming"],0],["For severe external bleeding, a basic first response is…",["Firm direct pressure and emergency help","Wait to see","Apply household chemicals"],0],["An AED should be used…",["Following its voice prompts","Only after guessing settings","Without turning it on"],0],["Confusion and collapse in heat may indicate…",["A medical emergency","Normal fatigue","A minor inconvenience"],0],["This lesson replaces certification training.",["True","False","Only online"],1]]],
+["land-nav",1,"Maps, Geography & Land Navigation Theory","Build map literacy, coordinate awareness, and navigation concepts.",[
+["Map elements","A map communicates space through scale, symbols, labels, and orientation. Read the legend and scale before interpreting distances. Maps simplify reality and may omit important details."],
+["Grid coordinates","Grid systems identify locations using eastings and northings. Read across first, then up. Coordinate precision depends on the number of digits and the grid system in use."],
+["Contour lines","Contour lines connect points of equal elevation. Close spacing indicates a steeper slope; wide spacing indicates gentler terrain. Closed contours may represent hills or depressions depending on map markings."],
+["North references","Maps may distinguish grid north, true north, and magnetic north. Declination varies by location and time. Use current official map information rather than memorized values."],
+["Distance and scale","A map scale relates map distance to ground distance. Convert units carefully and account for terrain and route choice; straight-line distance may differ from actual travel distance."],
+["Safety and practice","Navigation requires current maps, weather awareness, route planning, communication, and contingency planning. Practice with qualified instructors in a safe, controlled setting."]
+],[["Grid coordinates are read…",["Right, then up","Up, then right","Down, then left"],0],["Close contour lines indicate…",["Steeper terrain","Flat terrain","No elevation"],0],["Declination changes with…",["Location and time","Font size","Map color only"],0],["A map scale relates…",["Map distance to ground distance","Time to temperature","Elevation to rainfall"],0],["A safe learning environment includes…",["Qualified supervision and a plan","No communication","Outdated maps"],0]]],
+["fitness-foundations",1,"Physical Fitness Foundations","Training principles, movement quality, recovery, and sustainable progress.",[
+["Baseline and goals","Begin with an honest baseline and goals that are specific, measurable, realistic, and time-bound. Consider health history and seek qualified medical guidance before major changes or strenuous training."],
+["Progressive overload","Adaptation requires an appropriate training stimulus that increases gradually. Change volume, intensity, or frequency carefully rather than increasing everything at once."],
+["Movement quality","Build fundamental movement competency with controlled technique and appropriate range of motion. Reduce load when form breaks down. A qualified coach can assess technique and individual needs."],
+["Aerobic conditioning","Aerobic fitness develops through repeatable activity at an appropriate intensity. Progress duration and frequency gradually, and include easier sessions to support recovery."],
+["Strength and mobility","Strength training develops force capacity; mobility supports controlled movement. Balanced programming includes major movement patterns, adequate rest, and technique appropriate to the trainee."],
+["Recovery and warning signs","Sleep, nutrition, hydration, and rest support adaptation. Persistent pain, fainting, chest pain, unusual shortness of breath, or severe symptoms require stopping and appropriate medical evaluation."]
+],[["Progressive overload means…",["Increasing training demands gradually","Max effort every day","Ignoring recovery"],0],["When technique breaks down, you should…",["Reduce load and reassess","Add more weight","Ignore it"],0],["Adaptation is supported by…",["Recovery","Sleep deprivation","Training through every injury"],0],["A good baseline is…",["Honest and repeatable","Invented","Never measured"],0],["Chest pain during exercise means…",["Stop and seek urgent medical assessment","Push harder","Ignore it"],0]]],
+["army-communications",1,"Communication & Military Writing","Practice clear reports, listening, briefings, and professional writing.",[
+["Clear communication","Good communication is accurate, concise, timely, and appropriate to the audience. Confirm important information and close the loop so sender and receiver share the same understanding."],
+["Structured writing","Use a clear purpose, key point, supporting facts, and requested action. Put the most important information early. Separate verified facts from estimates and assumptions."],
+["Briefings","A briefing informs a defined audience. Prepare an objective, logical sequence, visual aids when useful, and time for questions. Do not overstate confidence or hide uncertainty."],
+["Listening and feedback","Listen without interrupting, clarify ambiguous points, and summarize what you heard. Feedback should describe observable behavior and its impact, then identify a constructive next step."],
+["Radio and message discipline","Communications should follow current unit procedures and authorized systems. This course covers professional clarity only; use official training for equipment-specific procedures and operational communications."],
+["Records and integrity","Official records must be accurate, timely, and protected. Never fabricate, alter, or omit material facts. Follow records-management and information-handling requirements."]
+],[["A strong report leads with…",["The key point","A long anecdote","An unrelated detail"],0],["A good briefing includes…",["Purpose and supporting facts","Only opinions","No questions"],0],["When uncertain, a communicator should…",["State uncertainty clearly","Invent precision","Hide the gap"],0],["Official records should be…",["Accurate and protected","Edited to look better","Shared publicly"],0],["Technical radio procedures should be learned from…",["Authorized official training","Guesswork","Social media clips"],0]]],
+["ranger-prep",2,"Ranger Preparation: Fitness & Recovery","Understand sustainable preparation, injury prevention, and resilience.",[
+["Readiness mindset","Preparation is a long-term process, not a crash program. Build consistency, humility, coachability, and sound judgment. Selection standards and policies can change; verify current official information."],
+["Training planning","A balanced plan considers aerobic conditioning, strength, movement quality, recovery, and individual starting point. Increase training load gradually and schedule lighter periods."],
+["Load carriage awareness","Carrying external loads increases physical demand and injury risk. Progress cautiously under qualified supervision, use properly fitted equipment, and stop for warning signs rather than chasing arbitrary mileage."],
+["Foot care and equipment fit","Footwear should fit the individual and activity. Keep feet clean and dry, inspect skin, address friction early, and seek care for wounds or infection. Do not ignore persistent pain."],
+["Nutrition and hydration","Adequate energy, balanced meals, and regular hydration support training. Needs vary with environment and individual factors. Avoid unverified supplements and extreme dietary practices."],
+["Recovery and resilience","Recovery includes sleep, nutrition, stress management, and planned rest. Track performance and symptoms. Persistent fatigue, mood changes, or recurring injuries are signals to adjust and seek help."]
+],[["A sound preparation plan is…",["Gradual and sustainable","A last-minute crash plan","Max effort every day"],0],["Load carriage should be…",["Progressed cautiously","Increased suddenly","Done through injury"],0],["Persistent foot pain should be…",["Assessed and addressed","Ignored","Hidden"],0],["Recovery includes…",["Sleep and planned rest","Only more training","Skipping meals"],0],["Selection information should be…",["Verified through current official sources","Assumed from old posts","Guessed"],0]]],
+["ranger-leadership",2,"Ranger Leadership & Team Foundations","Study trust, accountability, decision-making, and team performance.",[
+["Trust and standards","Trust grows when people are competent, reliable, honest, and consistent. Standards should be explained, applied fairly, and reinforced through example."],
+["Team roles","Teams perform when responsibilities are understood and members communicate. Respect expertise, share relevant information, and raise concerns through appropriate channels."],
+["Decision-making","Good decisions identify the problem, available facts, constraints, risks, and intended outcome. Reassess when new information arrives. Document important assumptions."],
+["Stress and judgment","Stress can narrow attention and impair memory. Use preparation, deliberate pauses, communication, and established safety procedures to reduce avoidable errors."],
+["Ethics and responsibility","Mission goals do not remove legal and ethical obligations. Respect human dignity, follow applicable law and policy, and report misconduct through proper channels."],
+["Learning culture","After-action reviews identify what was expected, what occurred, why, and what to improve. Focus on evidence and learning rather than blame."]
+],[["Trust is strengthened by…",["Competence and integrity","Hiding mistakes","Inconsistent standards"],0],["A useful decision process includes…",["Facts, constraints, risks, outcomes","Only instinct","Ignoring new information"],0],["Stress may…",["Narrow attention","Improve every decision","Remove all uncertainty"],0],["After-action reviews should focus on…",["Evidence and improvement","Blame only","Rumors"],0],["Legal and ethical duties…",["Remain in force","Disappear under pressure","Depend only on preference"],0]]],
+["small-unit",2,"Small-Unit Doctrine Literacy","Understand doctrine, roles, safety, and teamwork at a non-procedural level.",[
+["Doctrine and context","Doctrine provides shared concepts and principles for military professionals. It is not a checklist for every situation. Read the current publication and understand its scope, authority, and intended audience."],
+["Mission command concepts","Mission command emphasizes mutual trust, shared understanding, clear commander's intent, disciplined initiative, and risk acceptance. It depends on competence, communication, and lawful authority."],
+["Team coordination","Coordination requires clear responsibilities, shared information, communication plans, and safety controls. Team members should confirm understanding and report changing conditions promptly."],
+["Risk management","Risk management identifies hazards, estimates risk, develops controls, and supervises implementation. Controls must be practical and reassessed as conditions change."],
+["CQB doctrine overview","Close-quarters battle is a specialized, high-risk subject governed by extensive doctrine, law, and instructor-led training. This course stays at the conceptual level: legal authority, positive identification, communication, restraint, safety, and accountability. It does not teach entry methods, weapon handling, room-clearing sequences, or engagement techniques."],
+["Instructor-led development","Hands-on tactical skills must be taught and assessed by qualified, authorized instructors in controlled environments. Do not attempt to learn high-risk procedures from text, social media, or unsupervised practice."]
+],[["Doctrine is…",["Principled guidance requiring judgment","A universal script","A replacement for law"],0],["Mission command relies on…",["Trust and shared understanding","No communication","Unlawful initiative"],0],["Risk management includes…",["Identifying hazards and controls","Ignoring hazards","Only writing a report"],0],["This CQB module teaches…",["High-level concepts and safety","Room-clearing steps","Weapon techniques"],0],["Hands-on tactical skills belong in…",["Qualified instructor-led training","Unsupervised experiments","Online text alone"],0]]],
+["ranger-history",2,"Ranger History, Standards & Career Research","Understand the history and publicly documented pathway without assuming eligibility.",[
+["Historical overview","Ranger units and the Ranger tradition have evolved across US military history. Study official histories to understand changing missions, organization, and institutional context."],
+["Ranger Regiment awareness","The 75th Ranger Regiment is a special operations force within the US Army. Its public recruiting information describes requirements and pathways; current standards should always be checked directly."],
+["Eligibility and preparation","Eligibility depends on current policy, individual qualifications, medical and administrative status, and Army needs. Do not rely on hearsay or assume a specific timeline guarantees selection."],
+["Professional conduct","Specialized service carries high expectations for discipline, teamwork, accountability, and lawful conduct. Character and reliability matter alongside physical preparation."],
+["Researching standards","Use official Army channels for current requirements, accession details, and opportunities. Record the date of each source because standards can change."],
+["Personal development plan","Set near-term goals in academics, fitness, communication, and professional habits. Seek feedback from legitimate recruiters, medical professionals, and qualified coaches."]
+],[["Current eligibility standards should come from…",["Official Army sources","Old forum posts","Unverified videos"],0],["A timeline guarantees selection.",["True","False","Only if very fit"],1],["Professional readiness includes…",["Character and accountability","Only physical ability","Ignoring policy"],0],["A useful source note includes…",["Date and official origin","Only a screenshot","No source"],0],["Preparation should be…",["Balanced and evidence-based","Based on rumors","A crash program"],0]]],
+["ranger-mental",2,"Resilience, Sleep & Stress Management","Learn evidence-informed approaches to mental readiness and support.",[
+["Stress response","Stress is a normal response to demands. It can affect attention, sleep, mood, and decision-making. Recognizing early changes helps a person respond before problems grow."],
+["Sleep foundations","Sleep supports learning, recovery, and emotional regulation. Keep a consistent schedule, reduce late caffeine, and make the sleep environment comfortable and dark when possible."],
+["Coping strategies","Useful strategies include planning, paced breathing, movement, social connection, and breaking complex tasks into manageable steps. Strategies are skills that improve with practice."],
+["Peer support","Listen without judgment, ask what support is wanted, and encourage professional help when needed. Do not promise secrecy if someone is in immediate danger."],
+["When to seek help","Persistent distress, inability to function, panic, substance misuse, or thoughts of self-harm deserve prompt support from qualified professionals or emergency services when immediate danger exists."],
+["Resilience is not silence","Resilience includes adapting, learning, asking for help, and recovering. Seeking care is compatible with strength, responsibility, and professional standards."]
+],[["Sleep supports…",["Learning and recovery","Only muscle size","Nothing measurable"],0],["Peer support starts with…",["Listening without judgment","Lecturing","Promising secrecy in every case"],0],["Resilience can include…",["Asking for help","Never feeling stress","Ignoring symptoms"],0],["Persistent distress should be…",["Discussed with qualified support","Hidden","Treated only with online advice"],0],["Stress can affect…",["Attention and sleep","Only height","Nothing"],0]]],
+["intel",3,"Intelligence Foundations","Understand intelligence work, analytic discipline, and the role of evidence.",[
+["What intelligence is","Intelligence supports decision-makers by collecting, evaluating, analyzing, and communicating information relevant to national security. It is not certainty and does not replace policy decisions."],
+["Facts, assumptions, and judgments","Separate observed facts from assumptions and analytic judgments. Label confidence and explain the evidence behind conclusions. Acknowledge gaps and plausible alternatives."],
+["Analytic bias","Confirmation bias favors evidence that supports an existing belief. Other risks include availability, anchoring, groupthink, and mirror-imaging. Structured challenge can expose weak assumptions."],
+["Source evaluation","Assess source access, reliability, possible motives, corroboration, and information age. A source can be reliable in one area and weak in another. Do not treat repetition as independent confirmation."],
+["Analytic writing","Lead with the key judgment, then explain evidence, reasoning, confidence, and implications. Distinguish what is known from what is inferred. Write for the decision-maker."],
+["Uncertainty and confidence","Use calibrated language. Explain what would change your assessment and identify indicators to watch. Avoid false precision and certainty unsupported by evidence."]
+],[["Good analysts distinguish…",["Fact, assumption, and judgment","Fact and rumor as identical","Only opinions"],0],["Confirmation bias is…",["Favoring evidence that confirms a belief","Testing alternatives","Correcting errors"],0],["A strong analytic product leads with…",["Key judgment","A long unrelated history","A guess"],0],["Repeated claims are…",["Not automatically independent confirmation","Always proof","Always false"],0],["Confidence should reflect…",["Quality and quantity of evidence","How strongly someone feels","A fixed percentage"],0]]],
+["intel-history",3,"US Intelligence Community & History","Study public institutions, oversight, and historical context.",[
+["Intelligence community overview","The US Intelligence Community includes multiple departments and agencies with distinct missions. Public descriptions explain their responsibilities and how they support national security."],
+["CIA mission and role","The CIA collects foreign intelligence, produces analysis, and may conduct activities authorized by law and policy. It is one part of a larger national security system."],
+["Historical perspective","Intelligence history includes successes, failures, controversies, and reforms. Evaluate events using declassified records and credible scholarship while recognizing that public records may be incomplete."],
+["Oversight and law","Intelligence activities operate within legal authorities and oversight structures. Oversight helps protect constitutional rights, accountability, and the integrity of national institutions."],
+["Interagency coordination","National security work often involves agencies with different authorities and expertise. Coordination requires clear responsibilities, information-sharing rules, and respect for legal boundaries."],
+["Public source literacy","Use official agency histories, oversight reports, legislation, and declassified collections. Distinguish official statements from independent analysis and clearly mark contested interpretations."]
+],[["The CIA is…",["One part of the US Intelligence Community","The entire federal government","A military service"],0],["Intelligence activities operate under…",["Law and oversight","No constraints","Private preference"],0],["Historical evaluation should use…",["Declassified records and credible scholarship","Rumors only","One viral post"],0],["Interagency work requires…",["Respect for authorities and responsibilities","No boundaries","Identical missions"],0],["Public records may be…",["Incomplete","Always complete","Automatically unbiased"],0]]],
+["intel-writing",3,"Intelligence Writing & Briefing","Communicate concise judgments with sourcing, caveats, and clarity.",[
+["Bottom line up front","Put the most important judgment first. Follow with the key reasons, evidence, uncertainty, and implications. A reader should understand the central point without searching through background."],
+["Evidence and sourcing","Connect each important claim to evidence. Preserve source context and distinguish direct reporting from analytic inference. Never invent a source, quotation, or level of confidence."],
+["Analytic structure","A useful product states the question, judgment, supporting evidence, alternative explanations, confidence, and information gaps. Organize around the reader's decision need."],
+["Plain language","Prefer precise everyday words over jargon. Define necessary terms. Use short sentences, meaningful headings, and consistent terminology."],
+["Briefing under questions","Answer directly, state limits, and distinguish what is known from what is not known. If you do not know, say so and explain how the gap could be resolved."],
+["Revision and quality control","Check logic, dates, names, citations, and whether evidence supports each claim. Ask a reviewer to challenge assumptions and identify missing alternatives."]
+],[["Bottom line up front means…",["Lead with the key judgment","Hide the conclusion","Write it last"],0],["When you do not know, you should…",["Say so clearly","Invent an answer","Change the subject"],0],["A claim should be…",["Supported by evidence","Based on confidence alone","Left uncited"],0],["Plain language favors…",["Clear precise wording","Unexplained jargon","Long sentences"],0],["Quality control checks…",["Logic and sourcing","Only font size","Only word count"],0]]],
+["intel-ethics",3,"Ethics, Privacy & Accountability","Understand lawful conduct, information protection, and professional integrity.",[
+["Constitutional principles","Public service requires respect for constitutional principles, applicable law, and individual rights. Authority is bounded; good intentions do not excuse unlawful conduct."],
+["Integrity and candor","Professional integrity means reporting accurately, acknowledging mistakes, and not manipulating evidence. Candor is essential when information is uncertain or inconvenient."],
+["Privacy and information","Handle personal and sensitive information only for authorized purposes and through approved systems. Minimize access, protect records, and follow retention and disclosure rules."],
+["Conflicts of interest","Disclose potential conflicts and follow applicable ethics rules. Do not use official position, access, or nonpublic information for personal benefit."],
+["Accountability and reporting","Use established channels to raise concerns about misconduct, security, or errors. Preserve relevant facts and avoid retaliation or unauthorized disclosure."],
+["Ethical reasoning","Identify stakeholders, authority, rights, likely consequences, and less harmful alternatives. Seek qualified legal or ethics guidance when the rules are unclear."]
+],[["Good intentions…",["Do not excuse unlawful conduct","Override the law","Remove oversight"],0],["Sensitive information should be accessed…",["Only for authorized purposes","Out of curiosity","For personal benefit"],0],["Professional integrity includes…",["Acknowledging mistakes","Hiding inconvenient facts","Changing evidence"],0],["Potential conflicts should be…",["Disclosed through proper channels","Ignored","Used for advantage"],0],["When rules are unclear, seek…",["Qualified guidance","A guess","A social media poll"],0]]],
+["cia-careers",3,"CIA Careers & Professional Readiness","Explore publicly described career paths, eligibility, and application preparation.",[
+["Explore career areas","CIA careers include a range of analytical, operational, technical, language, and support roles. Review official job descriptions to understand duties and required qualifications."],
+["Eligibility and requirements","Eligibility, citizenship, residency, education, medical, and other requirements vary by role and current policy. Read the current official posting carefully; never assume a requirement from an old source."],
+["Application honesty","Provide complete, accurate information. Follow official instructions and deadlines. Do not conceal relevant facts, exaggerate qualifications, or seek unauthorized help with sensitive application steps."],
+["Skills that transfer","Writing, critical thinking, language learning, technical literacy, teamwork, and sound judgment can support many careers. Build these skills through legitimate education and experience."],
+["Professional discretion","Respect privacy and official instructions. Do not post sensitive application details or speculate about restricted processes. Use only official public contact channels."],
+["Research and next steps","Review current openings on the CIA careers website, note role-specific requirements, and compare them with your education and experience. Requirements change; official postings control."]
+],[["Career requirements should be checked on…",["Current official postings","Old online comments","Assumptions"],0],["An application should be…",["Complete and accurate","Exaggerated","Deliberately vague"],0],["Transferable skills include…",["Writing and critical thinking","Only secrecy","Avoiding teamwork"],0],["Sensitive application details should be…",["Handled according to official instructions","Posted publicly","Shared casually"],0],["Which source controls current job requirements?",["Official current posting","An old video","A rumor"],0]]],
+["research-methods",3,"Research Methods & Structured Analysis","Build disciplined research habits and compare competing explanations.",[
+["Define the question","A clear research question defines scope, terms, time period, and decision need. Vague questions invite unfocused searching and conclusions that cannot be tested."],
+["Build a source plan","Identify primary, official, academic, and independent sources appropriate to the question. Record dates, authors, methods, and limitations as you collect evidence."],
+["Competing hypotheses","Generate more than one plausible explanation before settling on a conclusion. Ask what evidence each explanation predicts and what would weaken it."],
+["Evidence matrix","Organize claims, sources, reliability considerations, corroboration, and gaps. Keep direct observations separate from interpretation and note contradictory evidence."],
+["Update judgments","Change an assessment when stronger evidence arrives. Record what changed and why. A willingness to revise is a strength, not a failure."],
+["Communicate limits","State the scope of the research and what could not be verified. Explain uncertainty in proportion to evidence and identify useful follow-up questions."]
+],[["A strong research question is…",["Scoped and answerable","Unlimited and vague","Designed to confirm a belief"],0],["Before choosing an explanation, consider…",["Plausible alternatives","Only the first theory","Popularity"],0],["Contradictory evidence should be…",["Recorded and assessed","Deleted","Ignored"],0],["An assessment should change when…",["Stronger evidence warrants it","Someone dislikes it","A deadline arrives"],0],["Research limitations should be…",["Stated clearly","Hidden","Invented"],0]]]
+];
+
+// Expanded curriculum: additional academic, service-foundation, leadership, and analysis modules.
+// All Ranger content remains educational/doctrinal; practical tactical training belongs with qualified instructors.
+const EXTRA=[
+["ged-algebra",0,"Algebra, Functions & Equations","Build fluency with expressions, equations, inequalities, and functions.",[
+["Expressions and variables","A variable represents a value that may change or is not yet known. An expression combines numbers, variables, and operations. Evaluate by substituting a value, then follow order of operations."],
+["Linear equations","A linear equation has a variable to the first power. Use inverse operations to isolate the variable and perform the same operation on both sides. Substitute the answer back to verify it."],
+["Inequalities","Inequality symbols compare values. Adding or subtracting the same value preserves the direction; multiplying or dividing by a negative reverses it. Show solution sets on a number line."],
+["Functions and graphs","A function assigns exactly one output to each input. In y=mx+b, m is slope and b is the vertical intercept. Tables, equations, and graphs are different ways to represent the same relationship."]],[["Solve 3x=21.",["6","7","18"],1],["Which operation isolates x in x+9=14?",["Add 9","Subtract 9","Multiply by 9"],1],["When dividing an inequality by a negative number, you…",["Reverse the sign","Keep the sign","Remove the variable"],0],["In y=2x+5, the slope is…",["5","2","7"],1],["A function gives each input…",["Exactly one output","Any number of outputs","No output"],0]]],
+["ged-data",0,"Data, Probability & Quantitative Reasoning","Interpret statistics, probability, charts, and real-world quantitative claims.",[
+["Descriptive statistics","Mean is the sum divided by the count; median is the middle after sorting; mode is the most frequent value. Range is maximum minus minimum. Outliers can strongly affect the mean."],
+["Charts and misleading scales","Read titles, labels, units, and source notes before interpreting a chart. Truncated axes, uneven intervals, and selective date ranges can exaggerate differences."],
+["Probability","Probability ranges from zero to one. For equally likely outcomes, probability equals favorable outcomes divided by total outcomes. Independent event probabilities multiply when both must occur."],
+["Sampling and uncertainty","A sample should represent the population. Convenience samples can introduce bias. A result is an estimate, not certainty; sample size and collection method affect confidence."]],[["Median of 2, 4, 8?",["4","14","8"],0],["Range of 3, 5, 11?",["8","11","3"],0],["Probability of heads on a fair coin?",["1/4","1/2","1"],1],["A truncated chart axis can…",["Exaggerate differences","Guarantee accuracy","Remove bias"],0],["A representative sample should…",["Reflect the population","Include only friends","Exclude variation"],0]]],
+["ged-writing",0,"Argument, Research & Communication","Develop evidence-based arguments and communicate clearly for school and work.",[
+["Claims and reasons","A claim is a position that can be supported or challenged. Reasons explain why it should be accepted. Strong arguments define key terms and avoid treating opinion as proof."],
+["Evidence quality","Useful evidence is relevant, accurate, sufficiently current, and traceable. Evaluate the author's expertise, method, source documents, and whether independent sources corroborate the claim."],
+["Counterarguments","A fair counterargument represents an opposing view accurately before responding. Acknowledge valid limitations and explain why your conclusion remains reasonable given the evidence."],
+["Clear professional writing","Lead with the purpose, organize information logically, use specific language, and remove unnecessary words. Proofread names, dates, figures, and citations separately."]],[["A claim is…",["A position supported by reasons","A random number","A source list"],0],["Strong evidence should be…",["Traceable and relevant","Popular only","Anonymous always"],0],["A fair counterargument…",["Represents the opposing view accurately","Mocks the other side","Ignores evidence"],0],["A professional message should lead with…",["Purpose","An unrelated story","A vague hint"],0],["Before sending, verify…",["Names, dates, figures","Only font size","Nothing"],0]]],
+["ged-life-science",0,"Human Biology & Health Literacy","Understand body systems, nutrition, sleep, and how to evaluate health information.",[
+["Body systems","Organ systems work together. The circulatory system transports blood; respiratory exchange brings oxygen into the body; digestive processes break food into absorbable nutrients. No single system works in isolation."],
+["Nutrition literacy","Carbohydrates, fats, and proteins provide energy or structural materials. A balanced eating pattern considers variety, portions, hydration, and individual needs. Nutrition labels list serving sizes and nutrient quantities."],
+["Sleep and learning","Sleep supports attention, memory consolidation, mood, and physical recovery. Consistent routines and adequate sleep generally support learning better than repeated all-nighters."],
+["Evaluating health claims","Distinguish clinical evidence from testimonials. Look for qualified authors, study design, sample size, conflicts of interest, and guidance from recognized public-health institutions."]],[["The circulatory system primarily…",["Transports blood","Digests food","Produces sound"],0],["Nutrition labels include…",["Serving size","Guaranteed outcomes","Personal diagnoses"],0],["Sleep supports…",["Memory and attention","Permanent immunity to illness","No biological function"],0],["A testimonial is…",["Not proof by itself","Always a controlled study","A guarantee"],0],["Health claims should be checked against…",["Reliable evidence","Influencer popularity","Anonymous comments"],0]]],
+["army-organization",1,"Army Organization & Professional Roles","Understand public-facing Army structure, rank, roles, and institutional responsibilities.",[
+["Service structure","The Army is a large institution with headquarters, commands, units, and specialized organizations. Public organizational charts explain responsibilities at a high level; exact structures can change."],
+["Rank and responsibility","Rank establishes formal authority and responsibility. Leaders are accountable for decisions, standards, welfare, and developing people. Rank does not remove the obligation to use sound judgment."],
+["Officer, warrant officer, and enlisted paths","These career categories have distinct responsibilities and development systems. Official recruiting and personnel resources explain current qualifications, specialties, and advancement pathways."],
+["Military professionalism","Professional conduct includes lawful behavior, respect, accountability, accurate reporting, and care for teammates. Standards apply on and off duty and online."]],[["Rank primarily establishes…",["Formal authority and responsibility","Personal worth","Guaranteed expertise in every topic"],0],["A leader is accountable for…",["Decisions and people","Only personal recognition","Nothing outside a task"],0],["Career requirements should be verified through…",["Current official sources","Old forum posts","Assumptions"],0],["Professional conduct includes…",["Accountability","Dishonesty","Retaliation"],0],["Organizational charts explain…",["Roles and relationships","Every private detail","Unchanging structures"],0]]],
+["army-law",1,"Military Law, Ethics & Lawful Orders","Learn foundational concepts of military justice, ethical conduct, and responsible decision-making.",[
+["Lawful authority","Military members operate under the Constitution, federal law, regulations, and the Uniform Code of Military Justice. The current official text and qualified legal professionals are the authoritative references."],
+["Orders and responsibility","Members are expected to follow lawful orders and have responsibilities when an order appears unlawful. Do not rely on internet summaries for a real legal decision; seek the appropriate chain of command and legal support."],
+["Ethical reasoning","Ethical decisions consider law, duties, consequences, honesty, fairness, and the dignity of others. Pressure or loyalty does not excuse misconduct."],
+["Reporting and accountability","Use established reporting channels for safety, misconduct, or legal concerns. Preserve accurate records and avoid retaliation, rumor, or unauthorized disclosure."]],[["The authoritative legal reference for military justice is…",["Current UCMJ and official law","A social post","A movie"],0],["A real legal concern should go to…",["Appropriate official/legal channels","A rumor account","A public comment thread"],0],["Ethical reasoning considers…",["Law and consequences","Only popularity","Only convenience"],0],["Accountability requires…",["Accurate records","Covering up errors","Retaliation"],0],["Loyalty does not excuse…",["Misconduct","Teamwork","Honesty"],0]]],
+["army-health",1,"Personal Readiness & Injury Prevention","Understand recovery, preventive care, and sustainable physical readiness.",[
+["Progressive conditioning","Fitness improves through consistent training and recovery. Increase volume or intensity gradually, use appropriate technique, and adapt plans to current ability and professional guidance."],
+["Warning signs","Persistent pain, fainting, chest discomfort, unusual shortness of breath, or neurological symptoms warrant stopping activity and seeking appropriate medical evaluation. Do not train through serious warning signs."],
+["Recovery fundamentals","Sleep, hydration, nutrition, rest days, and stress management support adaptation. Recovery is part of training rather than time wasted away from it."],
+["Injury prevention","Warm up appropriately, use suitable footwear and equipment, vary training, and avoid sudden workload spikes. Qualified clinicians and coaches can tailor plans to individual needs."]],[["Fitness adaptation depends on…",["Training and recovery","Intensity alone","Ignoring pain"],0],["Persistent concerning pain should be…",["Evaluated appropriately","Ignored indefinitely","Covered up"],0],["Recovery includes…",["Sleep and rest","Only more exercise","Avoiding hydration"],0],["A sudden workload spike can…",["Increase injury risk","Guarantee progress","Replace preparation"],0],["A personal plan should reflect…",["Current ability and qualified guidance","An online stranger's exact routine","No constraints"],0]]],
+["army-map-literacy",1,"Map Reading & Geographic Reasoning","Build safe foundational map literacy, scale interpretation, and spatial reasoning.",[
+["Map elements","A map uses a title, legend, scale, orientation, and symbols. Read the marginal information before interpreting features. Different map types emphasize different information."],
+["Scale and distance","A map scale relates map distance to ground distance. Convert units carefully and show calculations. Scale estimates are affected by measurement accuracy and map projection."],
+["Coordinates and reference systems","Coordinate systems describe locations using defined reference conventions. Always identify the datum, grid, units, and format before comparing coordinates from different sources."],
+["Terrain representation","Contour lines connect points of equal elevation. Their spacing indicates slope: close spacing means steeper terrain; wide spacing means gentler terrain. Read contour intervals from the map legend."]],[["A map legend explains…",["Symbols","The author's mood","Weather certainty"],0],["Map scale relates…",["Map distance to ground distance","Color to elevation","Time to temperature"],0],["Coordinates require a known…",["Reference system and format","Font","Screen brightness"],0],["Close contour lines indicate…",["Steeper terrain","Flat terrain","No elevation"],0],["The contour interval is found…",["In map information/legend","By guessing","From the title only"],0]]],
+["ranger-teamwork",2,"Leadership, Teamwork & After-Action Learning","Study communication, trust, feedback, and team learning at a non-tactical level.",[
+["Trust and standards","Trust grows when people are reliable, competent, honest, and consistent. Clear standards reduce ambiguity and help teams identify problems early."],
+["Communication under pressure","Effective teams use concise, respectful communication, confirm shared understanding, and make uncertainty visible. Listening is as important as speaking."],
+["Feedback and coaching","Useful feedback is timely, specific, behavior-focused, and paired with a path to improve. Separate the person's worth from the performance being discussed."],
+["After-action reviews","A constructive review asks what was expected, what happened, why differences occurred, and what to sustain or change. Focus on learning rather than blame."]],[["Trust is strengthened by…",["Reliability and honesty","Unclear standards","Hiding mistakes"],0],["Communication should make ___ visible.",["Uncertainty","Rumors","Personal attacks"],0],["Useful feedback is…",["Specific and behavior-focused","Vague and humiliating","Always public"],0],["An after-action review focuses on…",["Learning and improvement","Finding a scapegoat","Avoiding facts"],0],["Listening is…",["A core communication skill","A sign of weakness","Unnecessary"],0]]],
+["ranger-doctrine",2,"Doctrine Literacy & Operational Context","Learn how doctrine, policy, and professional reading guide institutional understanding.",[
+["What doctrine is","Doctrine is an authoritative body of fundamental principles that guides how an institution thinks and operates. It provides a shared framework, not a substitute for judgment or current orders."],
+["Publication hierarchy","Different publications serve different purposes and authority levels. Check publication date, status, supersession notices, and the issuing authority before relying on a document."],
+["Reading critically","Identify purpose, audience, definitions, assumptions, and scope. Distinguish enduring principles from context-specific examples and avoid treating a historical publication as current policy."],
+["Professional study","Keep a reading log with title, publication date, key concepts, questions, and source link. Summarize in your own words and revisit concepts over time."]],[["Doctrine provides…",["Shared guiding principles","A replacement for judgment","A guarantee of outcomes"],0],["Before relying on a publication, check…",["Status and date","Only its cover","Who shared it"],0],["A historical example should be treated as…",["Context-specific","Current policy automatically","A universal rule"],0],["A useful reading log records…",["Source, date, concepts, questions","Only page color","Unverified rumors"],0],["Doctrine does not replace…",["Current orders and judgment","Reading","Professional study"],0]]],
+["ranger-decision",2,"Decision-Making, Risk & Accountability","Practice structured judgment, risk awareness, and ethical decision-making.",[
+["Define the decision","State the decision to be made, who owns it, the time available, and the constraints. Separate the problem from proposed solutions."],
+["Assess risk","Risk assessment considers likelihood, consequence, exposure, and available controls. Reassess when conditions change; a plan is not safe merely because it was approved earlier."],
+["Decision quality","Use relevant facts, alternatives, assumptions, and consultation. Identify what information would change the decision and set a review point when uncertainty is high."],
+["Accountability after action","Record decisions and rationale accurately. Report errors promptly, protect people from avoidable harm, and turn lessons into practical improvements."]],[["A decision statement should define…",["Owner and constraints","Only a preferred answer","A slogan"],0],["Risk should be reassessed when…",["Conditions change","A form is signed","Never"],0],["A good decision process examines…",["Alternatives and assumptions","Only the first idea","Popularity only"],0],["Uncertainty should be…",["Made explicit","Hidden","Replaced with invented facts"],0],["After an error, professionals should…",["Report and learn","Conceal it","Blame without evidence"],0]]],
+["ranger-history",2,"Military History & Lessons Learned","Study historical context, leadership, and how lessons are evaluated.",[
+["Historical context","Understand the political, social, geographic, and institutional context before judging an event. Avoid explaining complex outcomes through a single cause."],
+["Primary and secondary sources","Primary sources come from the period or participants; secondary sources interpret evidence later. Both can be useful, but each has limitations and perspective."],
+["Comparative analysis","Compare cases by defining consistent criteria. Note differences in technology, policy, objectives, resources, and context before drawing parallels."],
+["Lessons learned","A historical lesson is a hypothesis to examine, not a universal formula. Ask whether the conditions still apply and what evidence might challenge the lesson."]],[["Historical events should be studied with…",["Context","A single-cause explanation","Modern assumptions only"],0],["A primary source is…",["Evidence from the period or participants","Always unbiased","Always a textbook"],0],["Comparisons require…",["Consistent criteria","Different definitions for each case","No context"],0],["A lesson from history is…",["A proposition to evaluate","A universal guarantee","A replacement for evidence"],0],["Sources should be assessed for…",["Perspective and limitations","Popularity only","Length only"],0]]],
+["cia-analysis",3,"Analytical Thinking & Cognitive Bias","Recognize bias, test assumptions, and produce balanced judgments.",[
+["Observation versus inference","An observation describes available evidence. An inference interprets it. Label both clearly so readers can see where evidence ends and judgment begins."],
+["Common cognitive biases","Confirmation bias favors information that supports existing beliefs. Availability bias overweights memorable examples. Anchoring gives too much weight to the first number or idea encountered."],
+["Alternative explanations","List plausible explanations before selecting one. Ask what each predicts, what evidence would disconfirm it, and whether a simpler explanation fits the facts."],
+["Confidence and calibration","Confidence should reflect evidence quality, consistency, and uncertainty. Use plain-language confidence terms and explain what additional information could change the assessment."]],[["An inference is…",["An interpretation of evidence","A raw observation only","A verified fact automatically"],0],["Confirmation bias favors…",["Evidence supporting existing beliefs","Random sampling","Contradictory evidence"],0],["Anchoring gives excess weight to…",["The first information encountered","All later evidence equally","Only verified sources"],0],["Alternative explanations help…",["Test assumptions","Guarantee certainty","Avoid research"],0],["Confidence should reflect…",["Evidence and uncertainty","How strongly someone feels","The length of a report"],0]]],
+["cia-open-source",3,"Open-Source Research & Verification","Learn ethical public-source research, provenance, and verification workflows.",[
+["Define scope and legality","Use information that is lawfully public and appropriate to collect. Define a legitimate research question and avoid targeting private individuals or attempting unauthorized access."],
+["Source provenance","Record where an item originated, who published it, when it appeared, and whether it is original or reposted. Preserve context and note edits or missing metadata."],
+["Cross-checking","Verify important claims with independent sources. Search for original records, compare dates and details, and distinguish repeated copying from genuine corroboration."],
+["Responsible handling","Respect privacy, copyright, platform rules, and data minimization. Do not publish personal information merely because it can be found online."]],[["Ethical public-source research starts with…",["A legitimate scoped question","Private account access","Collecting everything"],0],["Provenance records…",["Origin and publication context","Only a screenshot","A researcher's guess"],0],["Independent corroboration means…",["Separate sources support a claim","One post is reposted many times","A claim is popular"],0],["Public availability does not remove…",["Privacy and ethical duties","Copyright","Context"],0],["Data minimization means…",["Collect only what is needed","Save everything forever","Share all findings"],0]]],
+["cia-writing",3,"Analytic Writing & Executive Briefs","Turn research into concise, transparent, decision-useful writing.",[
+["Lead with the judgment","Start with the central answer or assessment. Follow with the most important reasons, evidence, implications, and unresolved questions."],
+["Separate fact and judgment","Attribute facts to sources and label analytical judgments. Explain assumptions and confidence so a reader can evaluate the reasoning."],
+["Structure and clarity","Use informative headings, short paragraphs, precise verbs, and consistent terms. Put details where they support the point rather than burying the main message."],
+["Quality control","Check names, dates, quotations, calculations, links, and whether the conclusion follows from the evidence. Ask a reviewer to challenge the logic, not just grammar."]],[["A brief should lead with…",["The central judgment","A long background section","A dramatic anecdote"],0],["Analytical judgments should…",["Be labeled and explained","Be disguised as facts","Avoid confidence language"],0],["Good structure uses…",["Clear headings and concise paragraphs","Unexplained jargon","One enormous paragraph"],0],["Quality control includes…",["Checking sources and logic","Only spellcheck","Removing uncertainty"],0],["A useful reviewer should challenge…",["The reasoning","Only the font","The writer personally"],0]]],
+["cia-ethics",3,"Privacy, Civil Liberties & Intelligence Ethics","Understand oversight, civil liberties, privacy, and responsible public service.",[
+["Public service and law","Intelligence work in a democracy is bounded by law, executive direction, oversight, and institutional accountability. Public sources explain these frameworks at a high level."],
+["Privacy and civil liberties","Privacy and civil liberties are core democratic interests. Responsible institutions use legal authorities, policies, minimization, and oversight to constrain information handling."],
+["Oversight","Oversight mechanisms review authorities, activities, compliance, and accountability. Different bodies have distinct roles; consult current official descriptions rather than relying on assumptions."],
+["Ethical judgment","Ethical conduct requires honesty, restraint, respect for law, protection of sources and methods through authorized channels, and willingness to raise concerns appropriately."]],[["Intelligence activity in a democracy is bounded by…",["Law and oversight","Personal preference","No constraints"],0],["Privacy is…",["A core civil liberty","An optional courtesy","Irrelevant to public service"],0],["Oversight reviews…",["Authorities and accountability","Only public relations","Private rumors"],0],["Ethical conduct includes…",["Honesty and restraint","Concealing wrongdoing","Inventing authority"],0],["Concerns should be raised through…",["Appropriate authorized channels","Public leaks by default","Anonymous speculation"],0]]],
+["cia-career-skills",3,"Language, Culture & Professional Development","Build transferable skills for analytical and public-service careers.",[
+["Language learning","Language proficiency develops through consistent listening, speaking, reading, writing, feedback, and cultural context. Set measurable goals and practice over time."],
+["Cultural literacy","Culture is diverse and dynamic. Avoid stereotypes; learn history, institutions, local perspectives, and variation within communities. Ask respectful questions and verify assumptions."],
+["Professional development","Maintain a learning plan with goals, milestones, evidence of progress, and reflection. Seek feedback and choose education or experience that builds demonstrable skills."],
+["Career research","Read current official role descriptions and eligibility requirements. Requirements vary by position and can change; official postings and authorized recruiters control."]],[["Language proficiency grows through…",["Consistent multi-skill practice","One app only","Memorizing lists without use"],0],["Cultural literacy avoids…",["Stereotypes","Historical context","Respectful questions"],0],["A learning plan should include…",["Goals and evidence of progress","Only vague ambitions","No review dates"],0],["Career requirements should come from…",["Current official postings","Old forum claims","Assumptions"],0],["Feedback helps…",["Identify improvements","Guarantee promotion","Replace practice"],0]]]
+];
+for(const item of EXTRA) M.push(item);
+
+let S={read:{},best:{},notes:{},log:[],personal:[]}, ui={index:null,answers:null,result:null,filter:0,note:null};
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function load(){for(const k of OLD_KEYS){try{const raw=localStorage.getItem(k);if(raw){const d=JSON.parse(raw);S.read={...S.read,...(d.read||{})};S.best={...S.best,...(d.best||{})};S.notes={...S.notes,...(d.notes||{})};S.personal=Array.isArray(d.personal)?d.personal:S.personal;if(Array.isArray(d.log))S.log=d.log;}}catch(e){}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("Storage is full. Export a backup.");}}
+function toast(s){const t=$("#toast");t.textContent=s;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,2300)}
+const color=i=>SEC[M[i][1]].color, passed=i=>(S.best[M[i][0]]??0)>=PASS, unlocked=i=>i===0||passed(i-1), readCount=i=>(S.read[M[i][0]]||[]).filter(Boolean).length, status=i=>passed(i)?"Passed":!unlocked(i)?"Locked":(readCount(i)||S.best[M[i][0]]!=null)?"In progress":"Ready";
+function logEvent(s){S.log.unshift(new Date().toLocaleString()+" · "+s);S.log=S.log.slice(0,12);save();}
+let graphNodes=[],graphSize={w:0,h:0},graphView={x:0,y:0,scale:1},graphGesture=null;
+const topicId=(mi,ti)=>`topic:${M[mi][0]}:${ti}`;
+function topicText(mi,ti){return M[mi][4][ti][0]+" "+M[mi][4][ti][1]+" "+M[mi][2]+" "+M[mi][3]}
+function relatedTopics(mi,ti){const words=topicText(mi,ti).toLowerCase().match(/[a-z]{4,}/g)||[],set=new Set(words);let hits=[];M.forEach((m,a)=>m[4].forEach((t,b)=>{if(a===mi&&b===ti)return;const other=new Set((topicText(a,b).toLowerCase().match(/[a-z]{4,}/g)||[]));let common=0;set.forEach(w=>{if(other.has(w))common++});if(common>=3)hits.push({mi:a,ti:b,score:common});}));return hits.sort((a,b)=>b.score-a.score).slice(0,8)}
+function openTopic(mi,ti){ui.note={kind:'topic',mi,ti};showNote();}
+function openPersonal(id){ui.note={kind:'personal',id};showNote();}
+function showNote(){const n=ui.note;if(!n)return;let title,body,region,back=[];
+ if(n.kind==='topic'){const m=M[n.mi],t=m[4][n.ti];title=t[0];body=t[1];region=SEC[m[1]];back=relatedTopics(n.mi,n.ti).map(r=>({title:M[r.mi][4][r.ti][0],sub:M[r.mi][2],run:()=>openTopic(r.mi,r.ti)}));back.unshift({title:m[2],sub:'Parent module',run:()=>openLesson(n.mi)});}
+ else{const p=S.personal.find(x=>x.id===n.id);if(!p)return;title=p.title;body=p.body;region={name:'Personal knowledge',color:'#69b9ff'};back=(p.links||[]).map(id=>{const q=S.personal.find(x=>x.id===id);return q?{title:q.title,sub:'Personal note',run:()=>openPersonal(q.id)}:null}).filter(Boolean);}
+ let html=`<div class="modalhead"><div style="flex:1"><div class="kicker" style="color:${region.color}">${esc(region.name)} / KNOWLEDGE NOTE</div><h2>${esc(title)}</h2></div><button class="close" data-close>×</button></div><p class="description">${n.kind==='topic'?'A focused concept note in your learning network.':'Your own knowledge note. Edit it as your understanding grows.'}</p>`;
+ if(n.kind==='topic'){html+=`<article class="block"><h3>Core idea</h3><p>${esc(body)}</p></article><div class="topicbar"><h3>Personal annotation</h3><span class="hint">Autosaved on this device</span></div><textarea id="topicNote" placeholder="Your explanation, examples, questions, and connections…">${esc(S.notes[topicId(n.mi,n.ti)]||'')}</textarea><div class="topicbar"><h3>Open in curriculum</h3></div><button class="btn" data-parent="${n.mi}">Open full module & assessment</button>`;}
+ else{html+=`<div class="topicbar"><h3>Edit your note</h3><span class="hint">Autosaved</span></div><input id="personalTitle" value="${esc(title)}" style="width:100%;height:44px;background:#090e17;border:1px solid var(--line);border-radius:10px;color:white;padding:0 12px"><textarea id="personalBody" style="margin-top:9px" placeholder="Write what you learned…">${esc(body)}</textarea><button class="btn" data-link-note="${esc(n.id)}" style="margin-top:9px">＋ link another personal note</button> <button class="btn" data-delete-note="${esc(n.id)}" style="margin-top:9px">Delete personal note</button>`;}
+ html+=`<div class="topicbar"><h3>Backlinks & related concepts</h3><span class="pill">${back.length} links</span></div><div class="sources">${back.length?back.map((b,i)=>`<button class="option" data-back="${i}">${esc(b.title)} <span class="hint">· ${esc(b.sub)}</span></button>`).join(''):'<p class="hint">No backlinks yet. Related concepts will appear here when they share meaningful terms.'}</div>`;
+ html+=`<div class="topicbar"><h3>Connect this note</h3></div><p class="hint">${n.kind==='topic'?'Related concepts are suggested from shared subject vocabulary.':'Personal notes can link to other notes through their titles and content.'}</p>`;
+ $('#sheet').innerHTML=html;$('#modal').hidden=false;document.body.style.overflow='hidden';$('#sheet')._back=back;
+}
+function graphPoint(n){return {x:n.x*graphView.scale+graphView.x,y:n.y*graphView.scale+graphView.y}}
+function drawKnowledgeGraph(){
+ const c=$('#knowledgeGraph');if(!c)return;const rect=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=rect.width||900,h=480;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);graphSize={w,h};
+ const centers=[{x:w*.18,y:h*.30},{x:w*.40,y:h*.67},{x:w*.63,y:h*.31},{x:w*.83,y:h*.66}];graphNodes=[];
+ M.forEach((m,i)=>{const r=m[1],base=centers[r],a=i*2.399963,rad=34+Math.sqrt((i%13)+1)*19;graphNodes.push({x:base.x+Math.cos(a)*rad,y:base.y+Math.sin(a)*rad*.78,r:6+(i%3),module:i,topic:-1,color:SEC[r].color,label:m[2],id:'module:'+i});m[4].forEach((t,k)=>{const aa=a+(k+1)*2.4,rr=78+(k%4)*17;graphNodes.push({x:base.x+Math.cos(aa)*rr,y:base.y+Math.sin(aa)*rr*.78,module:i,topic:k,r:3.5,color:SEC[r].color,label:t[0],id:topicId(i,k)});});});
+ S.personal.forEach((p,i)=>graphNodes.push({x:w*.5+Math.cos(i*2.4)*Math.min(120,40+i*9),y:h*.5+Math.sin(i*2.4)*Math.min(120,40+i*9),r:7,module:-1,topic:-1,personal:p.id,color:'#69b9ff',label:p.title,id:'personal:'+p.id}));
+ const q=($('#graphSearch')?.value||'').trim().toLowerCase();const matched=n=>!q||(n.label+' '+(n.module>=0&&n.topic>=0?topicText(n.module,n.topic):'')).toLowerCase().includes(q);
+ x.save();x.translate(graphView.x,graphView.y);x.scale(graphView.scale,graphView.scale);
+ x.lineWidth=.7;for(const n of graphNodes){if(n.topic>=0){const parent=graphNodes.find(z=>z.module===n.module&&z.topic===-1);x.strokeStyle=n.color+'66';x.beginPath();x.moveTo(n.x,n.y);x.lineTo(parent.x,parent.y);x.stroke();}}
+ // Explicit topic-to-topic semantic links: shared vocabulary, not arbitrary proximity.
+ graphNodes.filter(n=>n.topic>=0).forEach(a=>relatedTopics(a.module,a.topic).slice(0,2).forEach(r=>{const b=graphNodes.find(z=>z.module===r.mi&&z.topic===r.ti);if(b&&a.id<b.id){x.strokeStyle='#9db6d02a';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}));
+ S.personal.forEach(p=>(p.links||[]).forEach(id=>{const a=graphNodes.find(n=>n.personal===p.id),b=graphNodes.find(n=>n.personal===id);if(a&&b){x.strokeStyle='#69b9ff88';x.lineWidth=1.4;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}));
+ graphNodes.forEach(n=>{const hit=matched(n);x.globalAlpha=hit?1:.13;x.beginPath();x.fillStyle=n.color;x.shadowBlur=hit?12:0;x.shadowColor=n.color;x.arc(n.x,n.y,n.r,0,Math.PI*2);x.fill();x.globalAlpha=1;x.shadowBlur=0;if(n.topic<0){x.font='11px system-ui';x.fillStyle=hit?'#e6edfa':'#758198';x.fillText(n.label.slice(0,24),n.x+10,n.y-8);}});x.restore();
+ $('#graphCount').textContent=graphNodes.length+' notes · '+S.personal.length+' personal';
+}
+
+function render(){
+ const n=M.filter((_,i)=>passed(i)).length,p=Math.round(n/M.length*100);
+ $("#passedCount").textContent=n;$("#percent").textContent=p+"%";$("#overallBar").style.width=p+"%";$("#pathCount").textContent=n+" / "+M.length+" modules";
+ $("#regions").innerHTML=SEC.map((r,ri)=>{const total=M.filter(m=>m[1]===ri).length,done=M.filter((m,i)=>m[1]===ri&&passed(i)).length;return `<button class="region ${ui.filter===ri+1?"active":""}" data-region="${ri+1}"><i class="dot" style="color:${r.color};background:${r.color}"></i><span class="rname">${r.name}<small>${done}/${total} passed</small></span><span>›</span></button>`}).join("")+`<button class="region ${ui.filter===0?"active":""}" data-region="0"><i class="dot" style="background:#e8efff"></i><span class="rname">All regions<small>${M.length} modules</small></span></button>`;
+ $("#log").innerHTML=S.log.length?S.log.map(x=>`<div>${esc(x)}</div>`).join(""):"Your milestones will appear here.";
+ const q=$("#search").value.toLowerCase();
+ $("#modules").innerHTML=M.map((m,i)=>({m,i})).filter(({m,i})=>(ui.filter===0||m[1]===ui.filter-1)&&(!q||(m[2]+" "+m[3]+" "+SEC[m[1]].name+" "+m[4].map(t=>t[0]+" "+t[1]).join(" ")).toLowerCase().includes(q))).map(({m,i})=>{const st=status(i),c=color(i);return `<button class="module" data-open="${i}"><span class="num" style="border-color:${c};color:${c}">${i+1}</span><span><span class="mtitle">${esc(m[2])}</span><span class="meta">${SEC[m[1]].name} · ${m[4].length} topics</span><span class="status">${st}${S.best[m[0]]!=null?" · best "+S.best[m[0]]+"%":""}</span></span></button>`}).join("");
+ drawKnowledgeGraph();
+}
+function openLesson(i){ui.index=i;ui.answers=null;ui.result=null;showLesson();}
+function showLesson(){
+ const i=ui.index,m=M[i],id=m[0],rd=S.read[id]||[],all=rd.filter(Boolean).length===m[4].length,st=status(i),c=color(i);
+ let h=`<div class="modalhead"><div style="flex:1"><div class="kicker" style="color:${c}">${SEC[m[1]].name} / MODULE ${String(i+1).padStart(2,"0")}</div><h2>${esc(m[2])}</h2></div><button class="close" data-close aria-label="Close">×</button></div><p class="description">${esc(m[3])}</p>`;
+ if(!unlocked(i)){h+=`<div class="result">🔒 Preview mode. Pass <b>${esc(M[i-1][2])}</b> with ${PASS}% or higher to unlock this module for study and assessment. You can still inspect its learning objectives below.</div>`;h+=m[4].map((t,k)=>`<article class="block"><h3>${k+1}. ${esc(t[0])}</h3><p>${esc(t[1])}</p></article>`).join("");}
+ else{
+ h+=`<div class="topicbar"><h3>Learning objectives / topics</h3><span class="pill">${rd.filter(Boolean).length}/${m[4].length} read</span></div>`;
+ h+=m[4].map((t,k)=>`<article class="block"><h3>${k+1}. ${esc(t[0])}</h3><p>${esc(t[1])}</p><button class="btn ${rd[k]?"primary":""}" data-read="${k}">${rd[k]?"✓ Completed":"Mark topic as read"}</button></article>`).join("");
+ h+=`<div class="topicbar"><h3>Knowledge check</h3><span class="pill">${PASS}% required</span></div>`;
+ if(!all)h+=`<p class="hint">Complete every topic above to unlock the final assessment.</p>`;
+ else if(!ui.answers)h+=`<button class="btn primary" data-start>Start module assessment (${m[5].length} questions)</button>`;
+ else{
+ h+=m[5].map((q,k)=>`<div class="question"><strong>${k+1}. ${esc(q[0])}</strong>${q[1].map((o,j)=>{let cl="option";if(ui.result){if(j===q[2])cl+=" correct";else if(ui.answers[k]===j)cl+=" wrong"}else if(ui.answers[k]===j)cl+=" selected";return `<button class="${cl}" data-answer="${k}:${j}" ${ui.result?"disabled":""}>${esc(o)}</button>`}).join("")}</div>`).join("");
+ if(ui.result)h+=`<div class="result"><b style="font-size:22px">${ui.result.score}%</b><br>${ui.result.score>=PASS?"Assessment passed. "+(i<M.length-1?"The next module is now unlocked.":"You completed the full learning path."):"Not passed yet. Review the topics and try again."}</div><button class="btn" data-start>Retake assessment</button>`;
+ else h+=`<button class="btn primary" data-submit ${ui.answers.some(x=>x==null)?"disabled":""}>Submit answers</button>`;
+ }
+ h+=`<div class="topicbar"><h3>Personal notes</h3><span class="hint">Saved on this device</span></div><textarea id="notes" placeholder="Write your own summary, questions, or study notes…">${esc(S.notes[id]||"")}</textarea>`;
+ }
+ h+=`<div class="topicbar"><h3>Official reading links</h3></div><div class="sources">${SEC[m[1]].source.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])} ↗</a>`).join("")}</div>`;
+ $("#sheet").innerHTML=h;$("#modal").hidden=false;document.body.style.overflow="hidden";
+}
+function closeLesson(){$("#modal").hidden=true;document.body.style.overflow="";ui.index=null;ui.note=null;render();}
+$("#modules").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openLesson(+b.dataset.open)});
+$("#regions").addEventListener("click",e=>{const b=e.target.closest("[data-region]");if(b){ui.filter=+b.dataset.region;render();}});
+$("#search").addEventListener("input",render);
+$("#sheet").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-back")){const item=$("#sheet")._back[+b.dataset.back];if(item)item.run();return}if(b.hasAttribute("data-parent")){openLesson(+b.dataset.parent);return}if(b.hasAttribute("data-link-note")){const p=S.personal.find(x=>x.id===b.dataset.linkNote);if(!p)return;const choices=S.personal.filter(x=>x.id!==p.id);if(!choices.length){toast("Create another personal note first");return}const target=prompt("Enter the exact title of the personal note to connect:\n"+choices.map(x=>x.title).join("\n"));const match=choices.find(x=>x.title.toLowerCase()===String(target||"").trim().toLowerCase());if(match){p.links=p.links||[];match.links=match.links||[];if(!p.links.includes(match.id))p.links.push(match.id);if(!match.links.includes(p.id))match.links.push(p.id);save();showNote();drawKnowledgeGraph();toast("Notes connected");}else if(target)toast("No exact title match");return}if(b.hasAttribute("data-delete-note")){if(confirm("Delete this personal note?")){S.personal=S.personal.filter(x=>x.id!==b.dataset.deleteNote);save();ui.note=null;closeLesson();}return}if(b.hasAttribute("data-close")){closeLesson();return}if(ui.note)return;const i=ui.index,m=M[i],id=m[0];
+ if(b.hasAttribute("data-read")){const k=+b.dataset.read,a=S.read[id]||(S.read[id]=[]);a[k]=!a[k];save();showLesson();render();return}
+ if(b.hasAttribute("data-start")){ui.answers=new Array(m[5].length).fill(null);ui.result=null;showLesson();return}
+ if(b.hasAttribute("data-answer")){if(ui.result)return;const [q,o]=b.dataset.answer.split(":").map(Number);ui.answers[q]=o;showLesson();return}
+ if(b.hasAttribute("data-submit")){let score=Math.round(m[5].filter((q,k)=>q[2]===ui.answers[k]).length/m[5].length*100);ui.result={score};if(S.best[id]==null||score>S.best[id])S.best[id]=score;if(score>=PASS)logEvent("Passed "+m[2]+" ("+score+"%)");else logEvent("Assessment attempt: "+m[2]+" ("+score+"%)");save();showLesson();render();}
+});
+$("#sheet").addEventListener("input",e=>{if(e.target.id==="notes"&&ui.index!=null){S.notes[M[ui.index][0]]=e.target.value;save();}if(ui.note?.kind==="topic"&&e.target.id==="topicNote"){S.notes[topicId(ui.note.mi,ui.note.ti)]=e.target.value;save();}if(ui.note?.kind==="personal"){const p=S.personal.find(x=>x.id===ui.note.id);if(p&&e.target.id==="personalTitle"){p.title=e.target.value;save();drawKnowledgeGraph();}if(p&&e.target.id==="personalBody"){p.body=e.target.value;save();}}});
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeLesson()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)closeLesson()});
+const graphCanvas=$("#knowledgeGraph");
+graphCanvas.addEventListener("pointerdown",e=>{graphGesture={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};graphCanvas.setPointerCapture(e.pointerId)});
+graphCanvas.addEventListener("pointermove",e=>{if(!graphGesture)return;const dx=e.clientX-graphGesture.lastX,dy=e.clientY-graphGesture.lastY;if(Math.abs(e.clientX-graphGesture.x)+Math.abs(e.clientY-graphGesture.y)>4)graphGesture.moved=true;if(graphGesture.moved){graphView.x+=dx;graphView.y+=dy;drawKnowledgeGraph();}graphGesture.lastX=e.clientX;graphGesture.lastY=e.clientY;});
+graphCanvas.addEventListener("pointerup",e=>{if(!graphGesture)return;const moved=graphGesture.moved;graphGesture=null;if(moved)return;const r=graphCanvas.getBoundingClientRect(),px=(e.clientX-r.left-graphView.x)/graphView.scale,py=(e.clientY-r.top-graphView.y)/graphView.scale;let best=null,dist=Infinity;for(const n of graphNodes){const d=Math.hypot(n.x-px,n.y-py);if(d<Math.max(18,n.r+10)&&d<dist){best=n;dist=d;}}if(best){if(best.personal)openPersonal(best.personal);else if(best.topic>=0)openTopic(best.module,best.topic);else openLesson(best.module);}});
+graphCanvas.addEventListener("wheel",e=>{e.preventDefault();const r=graphCanvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,old=graphView.scale,next=Math.max(.55,Math.min(3,old*(e.deltaY<0?1.12:.89)));graphView.x=mx-(mx-graphView.x)*next/old;graphView.y=my-(my-graphView.y)*next/old;graphView.scale=next;drawKnowledgeGraph();},{passive:false});
+$('#graphSearch').addEventListener('input',drawKnowledgeGraph);$('#zoomIn').onclick=()=>{graphView.scale=Math.min(3,graphView.scale*1.2);drawKnowledgeGraph()};$('#zoomOut').onclick=()=>{graphView.scale=Math.max(.55,graphView.scale/1.2);drawKnowledgeGraph()};$('#graphReset').onclick=()=>{graphView={x:0,y:0,scale:1};drawKnowledgeGraph()};
+$('#addNote').onclick=()=>{const title=prompt('Name your new knowledge note:');if(!title||!title.trim())return;const body=prompt('What do you want this note to contain?')||'';const id='p-'+Date.now().toString(36);S.personal.push({id,title:title.trim(),body,links:[]});save();drawKnowledgeGraph();openPersonal(id);};
+window.addEventListener("resize",()=>drawKnowledgeGraph());
+$("#overviewTop").onclick=()=>{ui.filter=0;$("#search").value="";render();window.scrollTo({top:0,behavior:"smooth"})};
+$("#export").onclick=()=>{const data={app:"my-learning-brain",version:4,exported:new Date().toISOString(),...S};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="my-learning-brain-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);toast("Backup exported");};
+$("#import").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.read||!d.best)throw Error();S={read:d.read||{},best:d.best||{},notes:d.notes||{},log:d.log||[],personal:Array.isArray(d.personal)?d.personal:[]};save();render();toast("Backup imported");}catch(err){toast("That backup file is not valid");}};r.readAsText(f);e.target.value="";};
+$("#reset").onclick=()=>{if(confirm("Reset all lesson progress, scores, notes, and log on this device? Export a backup first if needed.")){S={read:{},best:{},notes:{},log:[],personal:[]};save();render();toast("Progress reset");}};
+$("#rotate").onclick=()=>{rotating=!rotating;$("#rotate").textContent=rotating?"pause rotation":"resume rotation"};
+$("#resetView").onclick=()=>{targetRot=0;targetZoom=1;selected=-1;};
+load();
+
+// Three.js point-cloud brain. Surface samples are generated procedurally, with
+// separate cerebellum and brainstem forms and a subtle cortical-fold displacement.
+const canvas=$("#brain");let renderer,scene,camera,brainGroup,rotating=true,selected=-1,targetRot=0,targetZoom=1,zoom=1,dragging=false,lastX=0,lastY=0,moved=false,hubObjects=[];
+if(THREE){
+const colorThree=s=>new THREE.Color(s);
+function regionFor(x,y,z){if(y<-.48&&x<-.05)return 0;if(y<-.12&&z<-.35)return 1;if(x>.22&&y>-.25&&z<.15)return 2;return 3;}
+function surfacePoint(u,v,scale=1){
+ // Parametric cranial envelope, viewed in profile with frontal (positive X) direction.
+ const theta=u*Math.PI*2, lat=(v-.5)*Math.PI;
+ let x=1.34*Math.cos(lat)*Math.cos(theta),z=.91*Math.cos(lat)*Math.sin(theta),y=.92*Math.sin(lat);
+ // flatten the rear and taper the lower frontal/temporal contours
+ x+=.10*Math.sin(theta*2)*Math.cos(lat);
+ const folds=(Math.sin(13*theta+3*Math.sin(lat)*5)+.48*Math.sin(21*theta-7*lat)+.25*Math.sin(31*theta+4*lat))*.012;
+ const envelope=Math.max(.64,1+folds);
+ x*=envelope;y*=envelope;z*=envelope;
+ if(y<-.40){x*=.94;z*=.88}
+ return new THREE.Vector3(x*scale,y*scale,z*scale);
+}
+function addCloud(){
+ const count=12000,positions=new Float32Array(count*3),colors=new Float32Array(count*3),sizes=new Float32Array(count),edges=[];
+ for(let i=0;i<count;i++){
+  const p=surfacePoint(Math.random(),Math.random());const r=regionFor(p.x,p.y,p.z),col=colorThree(SEC[r].color);
+  positions.set([p.x,p.y,p.z],i*3);colors.set([col.r,col.g,col.b],i*3);sizes[i]=.65+Math.random()*1.5;
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(positions,3));geo.setAttribute("color",new THREE.BufferAttribute(colors,3));
+ const mat=new THREE.PointsMaterial({size:.014,vertexColors:true,transparent:true,opacity:.94,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+ brainGroup.add(new THREE.Points(geo,mat));
+ // Dense short-range neural mesh connections sampled from nearby surface points.
+ const edgePos=[];for(let i=0;i<count;i+=2){const j=i+Math.floor(Math.random()*24)+1;if(j>=count)continue;const a=positions.slice(i*3,i*3+3),b=positions.slice(j*3,j*3+3);const dx=a[0]-b[0],dy=a[1]-b[1],dz=a[2]-b[2];if(dx*dx+dy*dy+dz*dz<.025){edgePos.push(...a,...b)}}
+ const eg=new THREE.BufferGeometry();eg.setAttribute("position",new THREE.Float32BufferAttribute(edgePos,3));
+ brainGroup.add(new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0x9aaecb,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false})));
+ // Cerebellum and brainstem dotted anatomical forms, visually subordinate.
+ function organ(count,center,radii,region){const arr=new Float32Array(count*3),cc=new Float32Array(count*3),c=colorThree(SEC[region].color);for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,v=Math.random()*2-1,q=Math.sqrt(1-v*v),f=.82+Math.random()*.18;arr.set([center[0]+radii[0]*q*Math.cos(a)*f,center[1]+radii[1]*v*f,center[2]+radii[2]*q*Math.sin(a)*f],i*3);cc.set([c.r,c.g,c.b],i*3)}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(arr,3));g.setAttribute("color",new THREE.BufferAttribute(cc,3));brainGroup.add(new THREE.Points(g,new THREE.PointsMaterial({size:.017,vertexColors:true,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})))}
+ organ(2400,[-.34,-.57,0],[.47,.25,.55],1);organ(1000,[-.54,-.94,0],[.17,.38,.18],0);
+}
+function init3D(){
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(38,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,0,5.3);
+  brainGroup=new THREE.Group();scene.add(brainGroup);addCloud();
+  const ambient=new THREE.AmbientLight(0xffffff,.8);scene.add(ambient);
+  // Numbered lesson hubs positioned around the cranial surface.
+  M.forEach((m,i)=>{const phi=i*2.399963;const yy=1-2*(i+.5)/M.length;const rr=Math.sqrt(1-yy*yy);const p=surfacePoint(phi/(Math.PI*2),.18+((i*7)%M.length)/M.length*.64,1.025);const r=m[1],mat=new THREE.MeshBasicMaterial({color:SEC[r].color});const hub=new THREE.Mesh(new THREE.SphereGeometry(.027,10,10),mat);hub.position.copy(p);hub.userData.index=i;brainGroup.add(hub);hubObjects.push(hub);});
+  const resize=()=>{if(!renderer)return;const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);
+  animate();
+ }catch(e){canvas.insertAdjacentHTML("afterend",'<p class="hint" style="padding:12px">3D graphics could not start in this browser. The lesson list below remains available. Try enabling WebGL in Safari settings.</p>');}
+}
+let ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
+function animate(){requestAnimationFrame(animate);if(!renderer)return;if(rotating&&!dragging)targetRot+=.0009;brainGroup.rotation.y+=(targetRot-brainGroup.rotation.y)*.08;zoom+=(targetZoom-zoom)*.08;brainGroup.scale.setScalar(zoom);if(selected>=0)hubObjects.forEach((h,i)=>{const s=i===selected?1.9:1;h.scale.setScalar(s)});renderer.render(scene,camera);}
+function pick(e){const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(hubObjects);if(hits.length){selected=hits[0].object.userData.index;openLesson(selected);}}
+canvas.addEventListener("pointerdown",e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;targetRot+=dx*.008;brainGroup.rotation.x=Math.max(-.65,Math.min(.65,brainGroup.rotation.x+dy*.004));lastX=e.clientX;lastY=e.clientY;});
+canvas.addEventListener("pointerup",e=>{dragging=false;if(!moved)pick(e)});
+canvas.addEventListener("pointercancel",()=>dragging=false);
+init3D();
+}else{
+ // Offline-safe visual fallback: all curriculum controls remain live without WebGL/Three.js.
+ const ctx=canvas.getContext("2d");let fallbackAngle=0,dragStart=null;
+ function drawFallback(){if(!ctx)return;const w=canvas.clientWidth||canvas.width,h=canvas.clientHeight||canvas.height,dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2,rx=Math.min(w*.34,210),ry=Math.min(h*.34,180);ctx.save();ctx.translate(cx,cy);ctx.rotate(fallbackAngle);for(let i=0;i<380;i++){const a=i*2.39996,r=Math.sqrt((i+.5)/380),x=Math.cos(a)*rx*r,y=Math.sin(a)*ry*r;const region=i%4;ctx.beginPath();ctx.fillStyle=SEC[region].color;ctx.globalAlpha=.35+.55*(1-r);ctx.shadowBlur=9;ctx.shadowColor=SEC[region].color;ctx.arc(x,y,1.2+(i%3)*.35,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.strokeStyle="#8aa7d8";ctx.globalAlpha=.25;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();ctx.fillStyle="#a9bad7";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText("Interactive curriculum map · 3D graphics unavailable",cx,h-24);}
+ drawFallback();
+ canvas.addEventListener("pointerdown",e=>{dragStart={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener("pointerup",e=>{if(!dragStart)return;const dx=e.clientX-dragStart.x;if(Math.abs(dx)>8){fallbackAngle+=dx*.006;drawFallback();}else{const rect=canvas.getBoundingClientRect();const ratio=(e.clientX-rect.left)/rect.width;const idx=Math.min(M.length-1,Math.max(0,Math.floor(ratio*M.length)));openLesson(idx);}dragStart=null;});
+ document.getElementById("rotate").onclick=()=>{toast("3D rotation is unavailable; drag the map to move it.")};
+ document.getElementById("resetView").onclick=()=>{fallbackAngle=0;drawFallback()};
+ window.addEventListener("resize",drawFallback);
+}
+render();openLesson(0);
+</script>
+</body>
+</html>
