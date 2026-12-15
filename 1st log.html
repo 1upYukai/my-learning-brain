@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>my learning brain</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0b0b0d;--p:#141417;--p2:#1b1b20;--l:#2a2a31;--t:#ececf0;--m:#8d8d98;--a:#7cf0c4;--v:#a78bfa;--y:#f5c26b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 ui-monospace,Menlo,monospace}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,textarea{font:inherit;color:inherit}
+.w{max-width:960px;margin:0 auto;padding:0 18px 70px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
+.nav div{max-width:960px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:6px;min-height:56px}
+.brand{font-weight:700;margin-right:auto}.brand b{color:var(--a)}
+.nav a.k{padding:0 12px;min-height:44px;display:inline-flex;align-items:center;color:var(--m);font-size:14px}
+h1{font-size:clamp(26px,5vw,40px);margin:34px 0 8px;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--a)}
+.sub{color:var(--m);margin:0 0 18px}
+h2.s{font-size:13px;letter-spacing:.14em;color:var(--m);margin:34px 0 12px;font-weight:500}
+#bx{background:radial-gradient(circle at 50% 40%,#17171d,#0b0b0d);border:1px solid var(--l);border-radius:18px;overflow:hidden}
+canvas{display:block;width:100%;height:min(62vh,460px);touch-action:none;cursor:grab}
+.leg{display:flex;gap:14px;flex-wrap:wrap;color:var(--m);font-size:12px;margin-top:10px}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.bar{height:10px;background:var(--p2);border:1px solid var(--l);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar>div{height:100%;background:var(--a)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--p);border:1px solid var(--l);border-radius:14px;padding:14px 16px;margin-bottom:10px;min-height:60px;cursor:pointer}
+.row .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--l);flex:none;font-size:14px}
+.row .t{flex:1}.row small{color:var(--m);display:block}
+.row.lock{opacity:.5}
+.tag{font-size:12px;padding:3px 10px;border:1px solid var(--l);border-radius:99px;color:var(--m)}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--l);background:var(--p2);cursor:pointer}
+.btn.pr{background:var(--a);color:#06130d;border-color:var(--a);font-weight:700}
+.btn[disabled]{opacity:.4}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+.md[hidden]{display:none}
+.sh{width:100%;max-width:660px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--p);border:1px solid var(--l);border-radius:20px 20px 0 0;padding:20px 18px calc(30px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.md{align-items:center}.sh{border-radius:20px}}
+.hd{display:flex;gap:10px;align-items:flex-start}.hd h2{flex:1;margin:0;font-size:21px}
+.x{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--l);background:var(--p2);font-size:22px;cursor:pointer}
+.sh h4{font-size:12px;letter-spacing:.14em;color:var(--m);margin:22px 0 10px;font-weight:500}
+.ls{background:var(--bg);border:1px solid var(--l);border-radius:12px;padding:14px;margin-bottom:10px}
+.ls b{display:block;margin-bottom:6px}.ls p{margin:0 0 12px;color:#cfcfd6}
+.q{margin-bottom:16px}.q>div{margin-bottom:8px}
+.o{display:block;width:100%;text-align:left;min-height:46px;padding:8px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--l);background:var(--p2);cursor:pointer}
+.o.on{border-color:var(--a);color:var(--a)}.o.ok{border-color:var(--a);background:#10281f}.o.bad{border-color:#ff6b6b;background:#2a1414}
+.res{padding:14px;border-radius:12px;border:1px solid var(--l);margin:12px 0}
+textarea{width:100%;min-height:130px;padding:12px;background:var(--bg);border:1px solid var(--l);border-radius:12px;outline:none;resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--p2);border:1px solid var(--l);padding:12px 18px;border-radius:12px;z-index:60;font-size:14px}
+.toast[hidden]{display:none}
+.hint{color:var(--m);font-size:13px}
+</style>
+</head>
+<body>
+<header class="nav"><div>
+<a class="brand" href="#top">my<b>.</b>brain</a>
+<a class="k" href="#brain">brain</a><a class="k" href="#path">path</a><a class="k" href="#backup">backup</a>
+</div></header>
+<main class="w" id="top">
+<h1>my <em>learning</em> brain</h1>
+<p class="sub">civilian &rarr; army &rarr; ranger &rarr; cia. read every lesson, pass the test with 80%+, and the next region unlocks.</p>
+<div id="brain"></div>
+<div id="bx"><canvas id="cv"></canvas></div>
+<div class="leg"><span><i style="background:#7cf0c4"></i>passed</span><span><i style="background:#f5c26b"></i>in progress</span><span><i style="background:#a78bfa"></i>ready</span><span><i style="background:#3a3a44"></i>locked</span><span>drag to spin &middot; tap a number</span></div>
+<h2 class="s" id="path">my path</h2>
+<div id="prog"></div>
+<div id="list"></div>
+<h2 class="s" id="backup">backup</h2>
+<div class="acts"><button class="btn pr" id="ex">export json</button><button class="btn" id="im">import json</button><button class="btn" id="rs">reset progress</button></div>
+<p class="hint">Progress and notes save on this device only. Export to back up.</p>
+</main>
+<div class="md" id="md" hidden><div class="sh" id="sh"></div></div>
+<div class="toast" id="ts" hidden></div>
+<input type="file" id="fi" accept=".json,application/json" hidden>
+
+<script>
+/* ===== EDIT YOUR MODULES HERE =====
+   Order = unlock order. Each: id (unique, keep stable), track, title, desc,
+   lessons: [[title, text],...], quiz: [[question,[options],correctIndex],...]
+   Replace the lesson text with notes from your own textbooks. */
+const PASS = 80;
+const MODULES = [
+{id:"ged-math",track:"Civilian",title:"GED Math",desc:"Fractions, percents, algebra and geometry basics.",
+ lessons:[["Fractions & percents","x% of n = n \u00d7 x \u00f7 100. To take a fraction of a number, multiply. 3/4 of 80 means 80 \u00d7 3 \u00f7 4."],
+ ["Algebra & geometry","Solve equations by doing the same thing to both sides. Area of a rectangle = length \u00d7 width. Slope = rise \u00f7 run."]],
+ quiz:[["What is 3/4 of 80?",["20","60","64"],1],["Solve: 2x + 6 = 18",["4","6","12"],1],["Area of a rectangle 8 by 5?",["26","40","13"],1],["What is 20% of 150?",["15","30","300"],1],["Slope of the line through (0,0) and (2,6)?",["2","3","6"],1]]},
+{id:"ged-rla",track:"Civilian",title:"GED Reading & Writing",desc:"Main idea, inference, grammar and thesis writing.",
+ lessons:[["Reading skills","Main idea is the central point of a passage. An inference is a conclusion drawn from evidence in the text. Context clues help you work out unknown words."],
+ ["Writing skills","A thesis states your main argument. 'Its' is possessive (the dog wagged its tail). 'It's' means 'it is'."]],
+ quiz:[["A passage's main idea is...",["Its central point","Only the first sentence","The longest detail"],0],["An inference is...",["A conclusion drawn from evidence","A direct quote","A summary of every detail"],0],["The dog wagged ___ tail.",["it's","its","its'"],1],["A thesis states...",["The main argument","A random fact","The conclusion only"],0],["Context clues help you...",["Find a word's meaning from nearby text","Spell better","Skip paragraphs"],0]]},
+{id:"ged-sci",track:"Civilian",title:"GED Science & Social Studies",desc:"Core science ideas and how US government works.",
+ lessons:[["Science","Photosynthesis turns light, water and CO2 into glucose and oxygen. Mitochondria release usable energy (ATP). Newton's 1st law: an object keeps its motion unless a force acts on it."],
+ ["Civics","Three branches: legislative (makes laws), executive (enforces), judicial (interprets). The first ten amendments are the Bill of Rights."]],
+ quiz:[["Photosynthesis produces glucose and...",["Oxygen","Nitrogen","Helium"],0],["Which is NOT a branch of US government?",["Legislative","Executive","Military"],2],["Newton's 1st law says an object in motion...",["Stops on its own","Stays in motion unless a force acts","Always speeds up"],1],["The first ten amendments are called...",["The Bill of Rights","The Preamble","The Federalist Papers"],0],["Mitochondria mainly...",["Release energy","Store DNA only","Make oxygen"],0]]},
+{id:"army-basics",track:"Army",title:"Army Basics",desc:"Values, ranks, time, first aid and radio alphabet.",
+ lessons:[["Customs & language","Seven Army Values: Loyalty, Duty, Respect, Selfless service, Honor, Integrity, Personal courage. Military time is 24-hour: 1800 = 6 PM. Sergeants are NCOs."],
+ ["First aid & radio","Severe limb bleeding: apply direct pressure, then a tourniquet if bleeding continues. Phonetic alphabet: Alpha, Bravo, Charlie, Delta..."]],
+ quiz:[["How many Army Values are there?",["5","7","10"],1],["1800 hours is...",["6 PM","8 AM","1 PM"],0],["Which is an NCO rank?",["Private","Sergeant","Lieutenant"],1],["Life-threatening limb bleeding: first step?",["Wait for help","Direct pressure, then tourniquet if needed","Rinse with water"],1],["The letter C in the phonetic alphabet is...",["Cat","Charlie","Cobra"],1]]},
+{id:"land-nav",track:"Army",title:"Land Navigation",desc:"Maps, grids, azimuths and pace count.",
+ lessons:[["Reading the map","Read grid coordinates right, then up. Contour lines close together mean a steep slope. Declination is the angle between true north and magnetic north."],
+ ["Direction & distance","An azimuth is a direction in degrees, 0\u2013360. A pace count (steps per 100 m) lets you measure distance on foot."]],
+ quiz:[["When reading grid coordinates you go...",["Up, then right","Right, then up","Diagonally"],1],["Contour lines close together mean...",["Flat ground","Steep slope","Water"],1],["Declination is the difference between...",["True north and magnetic north","Two grid squares","Day and night bearings"],0],["A full circle azimuth is...",["180\u00b0","360\u00b0","90\u00b0"],1],["A pace count is used to...",["Measure distance on foot","Find north","Read elevation"],0]]},
+{id:"ranger-prep",track:"Ranger",title:"Ranger Prep: Fitness & Ruck",desc:"Training principles, hydration, ruck and foot care.",
+ lessons:[["Training principles","Progressive overload: increase load gradually. Adaptation happens during recovery, so sleep and rest are training. Pale yellow urine is a good hydration sign."],
+ ["Rucking & feet","Carry heavy items high and close to your back. Prevent blisters with dry socks, fitted boots and early treatment of hot spots."]],
+ quiz:[["Progressive overload means...",["Adding load gradually","Training only when sore","Max effort daily"],0],["Muscles adapt mainly during...",["The workout","Recovery","Dehydration"],1],["A good hydration sign is...",["Pale yellow urine","Dark urine","No thirst only"],0],["In a ruck, heavy items go...",["High and close to your back","Low and far out","Anywhere"],0],["Best blister prevention?",["Dry socks and fitted boots","Tight laces only","Ignore hot spots"],0]]},
+{id:"small-unit",track:"Ranger",title:"Small-Unit Basics",desc:"Slicing the pie, cover vs concealment, comms.",
+ lessons:[["Slicing the pie","Reveal a corner or doorway a small slice at a time, moving in an arc and keeping distance, so you see each new angle early without exposing yourself all at once."],
+ ["Fundamentals","Cover stops rounds; concealment only hides you. Use short, clear commands. Muzzle discipline: always point the weapon in a safe direction."]],
+ quiz:[["Slicing the pie means...",["Rushing the corner","Exposing each angle in small slices","Standing at the door"],1],["Why keep distance from a corner?",["More time and angle, less exposure","It looks better","No reason"],0],["Cover vs concealment: cover...",["Stops rounds","Only hides you","Is the same"],0],["Good radio/team commands are...",["Short and clear","Long and detailed","Whispered rumors"],0],["Muzzle discipline means...",["Pointing in a safe direction","Cleaning the barrel","Holding it high"],0]]},
+{id:"intel",track:"CIA",title:"Intelligence Foundations",desc:"Analysis, writing, security and honesty.",
+ lessons:[["Analysis","Separate fact from assumption and judgment. Confirmation bias is favoring information that supports what you already believe."],
+ ["Writing & security","Bottom line up front: lead with the conclusion. Need-to-know means access only if your duties require it. Clearance applications demand complete honesty. Check cia.gov for current requirements."]],
+ quiz:[["Good analysts separate...",["Fact from assumption","Day from night","Boss from peer"],0],["Confirmation bias is...",["Favoring info that confirms your beliefs","Double-checking facts","Asking for a second opinion"],0],["Bottom line up front means...",["Lead with the conclusion","Hide the conclusion","Write it last"],0],["Need-to-know means...",["Access only if your duties require it","Share with friends","Everyone sees all"],0],["On a clearance application you should be...",["Completely honest","Selective","Vague"],0]]}
+];
+/* ================================== */
+
+const KEY="my-learning-brain.v2";
+let S={read:{},best:{},notes:{}};
+let ui={i:null,ans:null,res:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+try{const r=localStorage.getItem(KEY);if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Could not save")}};
+let tt;function toast(m){const t=$("#ts");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+
+const done=i=>(S.best[MODULES[i].id]||0)>=PASS;
+const open=i=>i==0||done(i-1);
+const nread=i=>(S.read[MODULES[i].id]||[]).filter(Boolean).length;
+function stat(i){if(done(i))return"Passed";if(!open(i))return"Locked";return(nread(i)>0||S.best[MODULES[i].id]!=null)?"In progress":"Ready"}
+const COL={Passed:"#7cf0c4","In progress":"#f5c26b",Ready:"#a78bfa",Locked:"#3a3a44"};
+
+/* ---------- list ---------- */
+function renderList(){
+  const d=MODULES.filter((m,i)=>done(i)).length,p=Math.round(d/MODULES.length*100);
+  $("#prog").innerHTML='<div>'+d+' of '+MODULES.length+' modules passed ('+p+'%)</div><div class="bar"><div style="width:'+p+'%"></div></div>';
+  $("#list").innerHTML=MODULES.map((m,i)=>{const s=stat(i),b=S.best[m.id];
+    return '<button class="row'+(s=="Locked"?" lock":"")+'" data-o="'+i+'"><span class="n" style="border-color:'+COL[s]+';color:'+COL[s]+'">'+(i+1)+'</span><span class="t">'+esc(m.title)+'<small>'+esc(m.track)+(b!=null?' \u00b7 best '+b+'%':'')+'</small></span><span class="tag">'+s+'</span></button>'}).join("");
+}
+
+/* ---------- 3D brain ---------- */
+const cv=$("#cv"),cx=cv.getContext("2d");
+let W=0,H=0,ang=0.4,vel=0.004,drag=false,moved=false,lx=0,sel=-1,P=[];
+function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+window.addEventListener("resize",fit);fit();
+const R=[1.35,.95,1.05];
+function shape(x,y,z){const w=1+.06*Math.sin(5*x)*Math.sin(6*y)*Math.sin(5*z);return[x*R[0]*w+(x>0?.05:-.05),y*R[1]*w,z*R[2]*w]}
+const N=MODULES.length,C=[];
+for(let i=0;i<N;i++){const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),t=i*2.399963;C.push(shape(r*Math.cos(t),y,r*Math.sin(t)))}
+const pts=[];
+for(let k=0;k<1700;k++){const u=Math.random()*2-1,t=Math.random()*6.2832,r=Math.sqrt(1-u*u);
+  const p=shape(r*Math.cos(t),u,r*Math.sin(t));let b=0,bd=1e9;
+  C.forEach((c,i)=>{const d=(c[0]-p[0])**2+(c[1]-p[1])**2+(c[2]-p[2])**2;if(d<bd){bd=d;b=i}});
+  pts.push([p[0],p[1],p[2],b])}
+function proj(p){const ca=Math.cos(ang),sa=Math.sin(ang);
+  let x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,y=p[1];
+  const ct=.93,st=.36,y2=y*ct-z*st,z2=y*st+z*ct,f=4/(4+z2),s=Math.min(W/3.6,H/2.6);
+  return{x:W/2+x*f*s,y:H/2+y2*f*s,z:z2,f}}
+function draw(){
+  if(!drag&&!document.body.classList.contains("lock"))ang+=vel;
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p=>{const q=proj(p),s=stat(p[3]),on=p[3]==sel;
+    cx.globalAlpha=Math.max(.15,Math.min(1,.55-q.z*.4))*(s=="Locked"?.7:1);
+    cx.fillStyle=COL[s];const z=(on?3:2)*q.f;cx.fillRect(q.x-z/2,q.y-z/2,z,z)});
+  cx.globalAlpha=1;P=C.map(c=>proj(c));
+  P.forEach((q,i)=>{if(q.z>.5)return;const s=stat(i);
+    cx.beginPath();cx.arc(q.x,q.y,15,0,6.2832);cx.fillStyle="#0b0b0dd9";cx.fill();
+    cx.lineWidth=2;cx.strokeStyle=COL[s];cx.stroke();
+    cx.fillStyle="#ececf0";cx.font="bold 14px ui-monospace,monospace";cx.textAlign="center";cx.textBaseline="middle";
+    cx.fillText(s=="Locked"?"\u2022":i+1,q.x,q.y+1)});
+  requestAnimationFrame(draw)}
+cv.addEventListener("pointerdown",e=>{drag=true;moved=false;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-lx;if(Math.abs(dx)>3)moved=true;ang+=dx*.01;vel=dx*.0006||vel;lx=e.clientX});
+cv.addEventListener("pointerup",e=>{drag=false;vel=Math.sign(vel||1)*.004;if(moved)return;
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,bd=1e9;
+  P.forEach((q,i)=>{if(q.z>.5)return;const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=i}});
+  if(b>=0&&bd<34){sel=b;showM(b)}});
+cv.addEventListener("pointercancel",()=>drag=false);
+
+/* ---------- modal ---------- */
+function showM(i){
+  ui.i=i;if(!ui.res||ui.res.i!=i){ui.ans=null;ui.res=null}
+  const m=MODULES[i],sh=$("#sh"),top=sh.scrollTop;let h='<div class="hd"><h2>'+(i+1)+'. '+esc(m.title)+'</h2><button class="x" data-x>&times;</button></div><p class="hint">'+esc(m.track)+' &middot; '+esc(m.desc)+'</p>';
+  if(!open(i)){h+='<div class="res">\ud83d\udd12 Locked. Pass <b>'+esc(MODULES[i-1].title)+'</b> with '+PASS+'%+ to unlock this region.</div>'}
+  else{
+    const rd=S.read[m.id]||[];
+    h+='<h4>lessons ('+nread(i)+'/'+m.lessons.length+' read)</h4>'+m.lessons.map((l,k)=>'<div class="ls"><b>'+esc(l[0])+'</b><p>'+esc(l[1])+'</p><button class="btn'+(rd[k]?" pr":"")+'" data-r="'+k+'">'+(rd[k]?"\u2713 read":"mark as read")+'</button></div>').join("");
+    const all=nread(i)==m.lessons.length;
+    h+='<h4>final test ('+PASS+'% to pass)'+(S.best[m.id]!=null?' &middot; best '+S.best[m.id]+'%':'')+'</h4>';
+    if(!all)h+='<p class="hint">Mark every lesson as read to unlock the test.</p>';
+    else if(!ui.ans){h+='<button class="btn pr" data-t>'+(S.best[m.id]!=null?"retake test":"start test")+'</button>'}
+    else{
+      const R2=ui.res;
+      h+=m.quiz.map((q,qi)=>'<div class="q"><div>'+(qi+1)+'. '+esc(q[0])+'</div>'+q[1].map((o,oi)=>{let c="o";
+        if(R2){if(oi==q[2])c+=" ok";else if(ui.ans[qi]==oi)c+=" bad"}else if(ui.ans[qi]==oi)c+=" on";
+        return '<button class="'+c+'" data-a="'+qi+':'+oi+'">'+esc(o)+'</button>'}).join("")+'</div>').join("");
+      if(R2){h+='<div class="res"><b>'+R2.s+'%</b> \u2014 '+(R2.s>=PASS?'Passed! '+(i<N-1?'Next region unlocked.':'Path complete!'):'Not yet. Review the lessons and retake.')+'</div><button class="btn" data-t>retake test</button>'}
+      else h+='<button class="btn pr" data-s'+(ui.ans.filter(v=>v!=null).length<m.quiz.length?" disabled":"")+'>submit answers</button>'}
+    h+='<h4>my notes</h4><textarea id="nb" placeholder="what did you learn?">'+esc(S.notes[m.id]||"")+'</textarea>';
+  }
+  sh.innerHTML=h;$("#md").hidden=false;document.body.classList.add("lock");sh.scrollTop=top}
+function closeM(){$("#md").hidden=true;document.body.classList.remove("lock");ui.i=null;renderList()}
+
+document.addEventListener("click",e=>{const t=e.target,g=s=>t.closest(s);let b;
+  if(b=g("[data-o]")){sel=+b.dataset.o;ui.ans=null;ui.res=null;showM(sel);return}
+  if(g("[data-x]")||t.id=="md"){closeM();return}
+  if(ui.i==null){
+    if(t.id=="ex")exp();if(t.id=="im")$("#fi").click();
+    if(t.id=="rs"&&confirm("Reset all progress and notes?")){S={read:{},best:{},notes:{}};save();renderList();toast("Reset")}
+    return}
+  const m=MODULES[ui.i];
+  if(b=g("[data-r]")){const a=S.read[m.id]||(S.read[m.id]=[]);a[+b.dataset.r]=!a[+b.dataset.r];save();showM(ui.i)}
+  else if(g("[data-t]")){ui.ans=new Array(m.quiz.length).fill(null);ui.res=null;showM(ui.i)}
+  else if(b=g("[data-a]")){if(ui.res)return;const[q,o]=b.dataset.a.split(":");ui.ans[+q]=+o;showM(ui.i)}
+  else if(g("[data-s]")){let c=0;m.quiz.forEach((q,k)=>{if(ui.ans[k]==q[2])c++});
+    const s=Math.round(c/m.quiz.length*100);ui.res={i:ui.i,s};
+    if(s>(S.best[m.id]||0)||S.best[m.id]==null)S.best[m.id]=Math.max(s,S.best[m.id]||0);
+    save();showM(ui.i);if(s>=PASS)toast("Module passed!")}});
+document.addEventListener("input",e=>{if(e.target.id=="nb"&&ui.i!=null){S.notes[MODULES[ui.i].id]=e.target.value;save()}});
+
+/* ---------- backup ---------- */
+function exp(){const j=JSON.stringify({app:"my-learning-brain",v:2,...S},null,2);
+  try{const u=URL.createObjectURL(new Blob([j],{type:"application/json"})),a=document.createElement("a");
+    a.href=u;a.download="my-learning-brain-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast("Exported")}
+  catch(x){prompt("Copy your backup:",j)}}
+$("#fi").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const p=JSON.parse(r.result);S={read:p.read||{},best:p.best||{},notes:p.notes||{}};save();renderList();toast("Imported")}catch(x){toast("Invalid file")}};
+  r.readAsText(f);e.target.value=""});
+
+renderList();draw();
+</script>
+</body>
+</html>
